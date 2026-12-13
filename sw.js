@@ -1,6 +1,6 @@
 // Service worker: רשת קודם (כדי שעדכונים יגיעו מיד), מטמון כגיבוי לעבודה בלי אינטרנט
-const CACHE = 'tuner-v2';
-const SHELL = ['./', 'index.html', 'css/style.css', 'fonts/fonts.css', 'js/data.js', 'js/audio.js', 'js/tutorials.js', 'js/app.js',
+const CACHE = 'tuner-v3';
+const SHELL = ['./', 'index.html', 'css/style.css', 'fonts/fonts.css', 'js/data.js', 'js/audio.js', 'audio/narration.js', 'js/tutorials.js', 'js/app.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {

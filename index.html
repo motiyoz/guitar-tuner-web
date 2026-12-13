@@ -30,6 +30,8 @@
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
   <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v5l4 1a2 2 0 0 1 1.5 2.3L17.5 19H10l-4-5 1.2-1a2 2 0 0 1 2.3.1"/></symbol>
   <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-tuner" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/></symbol>
   <symbol id="i-metro" viewBox="0 0 24 24"><path d="M8 21h8l-3-17h-2z"/><path d="M12 15l5-8"/></symbol>
@@ -292,7 +294,7 @@
 <!-- נגן הדרכה -->
 <div class="tut" id="tut" hidden>
   <div class="tut-card">
-    <div class="sheet-head"><h3 id="tutTitle"></h3><button class="cb sm" id="tutClose" aria-label="סגור"><svg><use href="#i-close"/></svg></button></div>
+    <div class="sheet-head"><h3 id="tutTitle"></h3><button class="cb sm" id="tutVoice" aria-label="השתק קריינות"><svg><use href="#i-vol"/></svg></button><button class="cb sm" id="tutClose" aria-label="סגור"><svg><use href="#i-close"/></svg></button></div>
     <div class="tut-stage" id="tutStage"></div>
     <p class="tut-cap" id="tutCap"></p>
     <div class="tut-dots" id="tutDots"></div>
@@ -310,6 +312,7 @@
 
 <script src="js/data.js"></script>
 <script src="js/audio.js"></script>
+<script src="audio/narration.js"></script>
 <script src="js/tutorials.js"></script>
 <script src="js/app.js"></script>
 </body>

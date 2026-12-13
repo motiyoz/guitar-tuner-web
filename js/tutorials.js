@@ -246,7 +246,25 @@ const Tutorials = (() => {
     $('#tutPlay use').setAttribute('href', playing ? '#i-pause' : '#i-play');
     $('#tutPlay').setAttribute('aria-label', playing ? 'השהה' : 'הפעל');
     clearTimeout(timer);
-    if (playing) timer = setTimeout(next, DUR);
+    const key = t.id + '-' + step, len = (window.NARR || {})[key];
+    if (rec) (window.__steps = window.__steps || []).push({ key, at: Date.now(), len: len || 0 });
+    if (speak) say(key, len);
+    speak = true;
+    if (playing) timer = setTimeout(next, len ? Math.max(DUR, len * 1000 + 1000) : DUR);
+  }
+  // קריינות
+  let voice = null, voiceOn = true, speak = true;
+  try { voiceOn = localStorage.getItem('gt.narr') !== 'false'; } catch (e) {}
+  function hush() { if (voice) { voice.pause(); voice = null; } }
+  function say(key, len) {
+    hush();
+    if (!voiceOn || rec || !len) return;
+    voice = document.createElement('audio'); voice.src = 'audio/' + key + '.mp3';
+    voice.play().catch(() => {});
+  }
+  function voiceUI() {
+    $('#tutVoice use').setAttribute('href', voiceOn ? '#i-vol' : '#i-mute');
+    $('#tutVoice').setAttribute('aria-label', voiceOn ? 'השתק קריינות' : 'הפעל קריינות');
   }
   function next() {
     if (step < cur.steps.length - 1) { step++; render(); }
@@ -257,12 +275,21 @@ const Tutorials = (() => {
     cur = list.find(t => t.id === id) || list[0]; step = 0; playing = true;
     $('#tut').hidden = false; render();
   }
-  function close() { clearTimeout(timer); $('#tut').hidden = true; cur = null; }
+  function close() { clearTimeout(timer); hush(); $('#tut').hidden = true; cur = null; }
 
   $('#tutClose').onclick = close;
   $('#tutNext').onclick = () => { playing = false; next(); };
   $('#tutPrev').onclick = () => { if (step > 0) { step--; playing = false; render(); } };
-  $('#tutPlay').onclick = () => { playing = !playing; render(); };
+  $('#tutPlay').onclick = () => {
+    playing = !playing;
+    if (!playing) { hush(); speak = false; }
+    render();
+  };
+  $('#tutVoice').onclick = () => {
+    voiceOn = !voiceOn; try { localStorage.setItem('gt.narr', voiceOn); } catch (e) {}
+    voiceUI(); if (voiceOn && cur) say(cur.id + '-' + step, (window.NARR || {})[cur.id + '-' + step]); else hush();
+  };
+  voiceUI();
   $('#tut').addEventListener('click', e => { if (e.target.id === 'tut') close(); });
   document.addEventListener('keydown', e => {
     if (!cur) return;
