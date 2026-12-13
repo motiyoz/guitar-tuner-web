@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0d12">
+<meta name="description" content="מכוון לגיטרה ולכלי מיתרים, מטרונום, ספריית אקורדים ואימון – בעברית">
+<title>מכוון</title>
+<meta name="claude:search" content="מכוון לגיטרה ולכלי מיתרים בעברית בעיצוב כהה ומודרני עם הדגשות בירוק ליים. כולל טיונר עם צלילי ייחוס, מטרונום, ספריית אקורדים עם דיאגרמות, אימון שמיעה וסרטוני הדרכה. דומה לאפליקציות כיוון גיטרה נפוצות.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 2-2.8 2.4-2.8 4.2"/><circle cx="12" cy="17.8" r=".7" class="fill"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-micoff" viewBox="0 0 24 24"><path d="M15 9.3V6a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 5 2.2M5 11a7 7 0 0 0 11.5 5.3M19 11a7 7 0 0 1-.6 2.8M12 18v3M3 3l18 18"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" class="fill"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
+  <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5a2 2 0 0 1 4 0v5l4 1a2 2 0 0 1 1.5 2.3L17.5 19H10l-4-5 1.2-1a2 2 0 0 1 2.3.1"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-tuner" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/></symbol>
+  <symbol id="i-metro" viewBox="0 0 24 24"><path d="M8 21h8l-3-17h-2z"/><path d="M12 15l5-8"/></symbol>
+  <symbol id="i-chord" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 15h14M10 3v18M14 3v18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19l1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 0 1 4 0"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+</svg>
+
+<div id="app">
+
+  <!-- ===== בית ===== -->
+  <section class="screen" id="s-home">
+    <header class="bar">
+      <button class="cb" data-go="settings" aria-label="הגדרות"><svg><use href="#i-gear"/></svg></button>
+      <h1>הסטודיו שלי</h1>
+      <button class="cb" data-tut="start" aria-label="היכרות עם האפליקציה"><svg><use href="#i-help"/></svg></button>
+    </header>
+    <div class="hello"><h2 id="greet">ערב טוב,</h2><p>מה מנגנים היום?</p></div>
+    <div class="chips" id="homeChips">
+      <button class="chip on" data-f="all">הכול</button>
+      <button class="chip" data-f="tools">כלים</button>
+      <button class="chip" data-f="train">אימון</button>
+      <button class="chip" data-f="learn">הדרכות</button>
+    </div>
+    <div class="list" id="homeList">
+      <button class="it" data-go="tuner" data-cat="tools"><span class="th g1"><svg><use href="#i-tuner"/></svg></span><span class="tx"><b>מכוון</b><span id="hTuner">גיטרה • סטנדרטי</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-go="metro" data-cat="tools"><span class="th g2"><svg><use href="#i-metro"/></svg></span><span class="tx"><b>מטרונום</b><span id="hMetro">90 פעימות • 4/4</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-go="chords" data-cat="tools"><span class="th g3"><svg><use href="#i-chord"/></svg></span><span class="tx"><b>אקורדים</b><span>144 אקורדים • 12 סוגים</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-go="train" data-t="detect" data-cat="train"><span class="th g4"><svg><use href="#i-star"/></svg></span><span class="tx"><b>נגן את האקורד</b><span id="hDetect">שלב 1 • המיקרופון בודק</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-go="train" data-t="switch" data-cat="train"><span class="th g7"><svg><use href="#i-swap"/></svg></span><span class="tx"><b>מעברים</b><span id="hSwitch">שיא: 0 בדקה</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-go="train" data-t="ear" data-cat="train"><span class="th g5"><svg><use href="#i-ear"/></svg></span><span class="tx"><b>אימון שמיעה</b><span>תו • מז׳ור או מינור • מרווח</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-go="learn" data-cat="learn"><span class="th g6"><svg><use href="#i-video"/></svg></span><span class="tx"><b>הדרכות</b><span>8 מדריכים • 8 סרטונים</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+    </div>
+  </section>
+
+  <!-- ===== מכוון ===== -->
+  <section class="screen" id="s-tuner">
+    <div class="glow" id="glow"></div>
+    <header class="bar">
+      <button class="cb glass" data-go="home" aria-label="חזרה"><svg><use href="#i-back"/></svg></button>
+      <h1>מכוון</h1>
+      <button class="cb glass" data-tut="tuner" aria-label="הדרכה"><svg><use href="#i-help"/></svg></button>
+    </header>
+    <div class="chips">
+      <button class="chip on" id="instBtn">גיטרה</button>
+      <button class="chip" id="tuneBtn">סטנדרטי</button>
+      <button class="chip" id="modeBtn">אוטומטי</button>
+    </div>
+    <div class="dialwrap">
+      <div class="dial" id="dial">
+        <svg id="ring" viewBox="0 0 290 290" aria-hidden="true"></svg>
+        <div class="note lat" id="noteName">–</div>
+        <div class="hz lat" id="hzTxt">&nbsp;</div>
+      </div>
+    </div>
+    <div class="title"><h2 id="tTitle">הפעל את המיקרופון</h2><p id="tSub">לחץ על הכפתור הירוק למטה</p></div>
+    <div class="lyrics">
+      <div class="f" id="lyPrev">&nbsp;</div>
+      <div class="c" id="hint">המכוון רק מאזין, שום דבר לא נשמר</div>
+      <div class="f" id="lyNext">&nbsp;</div>
+    </div>
+    <div class="strings" id="pegs"></div>
+    <div class="prog">
+      <div class="track"><u></u><i id="tFill"></i><b id="tKnob"></b></div>
+      <div class="ends lat"><span>-50</span><span>0</span><span>+50</span></div>
+    </div>
+    <div class="ctl">
+      <button class="cb plain" id="refBtn" aria-label="צליל ייחוס" aria-pressed="false"><svg><use href="#i-wave"/></svg></button>
+      <button class="cb" id="strPrev" aria-label="המיתר הקודם"><svg><use href="#i-prev"/></svg></button>
+      <button class="play" id="micBtn" aria-label="הפעל מיקרופון"><svg><use href="#i-mic"/></svg></button>
+      <button class="cb" id="strNext" aria-label="המיתר הבא"><svg><use href="#i-back"/></svg></button>
+      <button class="cb plain" id="tuneBtn2" aria-label="כיוונים"><svg><use href="#i-sliders"/></svg></button>
+    </div>
+    <p class="err" id="micErr"></p>
+  </section>
+
+  <!-- ===== מטרונום ===== -->
+  <section class="screen" id="s-metro">
+    <header class="bar">
+      <button class="cb" data-go="home" aria-label="חזרה"><svg><use href="#i-back"/></svg></button>
+      <h1>מטרונום</h1>
+      <button class="cb" data-tut="metro" aria-label="הדרכה"><svg><use href="#i-help"/></svg></button>
+    </header>
+    <div class="chips" id="sigChips"></div>
+    <div class="bpmring" id="bpmRing">
+      <svg id="bpmSvg" viewBox="0 0 300 300" aria-hidden="true"></svg>
+      <div class="bpmtxt"><output class="lat" id="bpmOut">90</output><span id="tempoName">פעימות לדקה</span></div>
+    </div>
+    <div class="beats" id="beats"></div>
+    <div class="cards3">
+      <button class="set" id="subBtn"><small>חלוקה</small><b id="subTxt">רבעים</b></button>
+      <button class="set" id="accBtn"><small>הדגשה</small><b id="accTxt">פועמה 1</b></button>
+      <button class="set" id="timerBtn"><small>טיימר</small><b class="lat" id="timerTxt">כבוי</b></button>
+    </div>
+    <div class="ctl">
+      <button class="cb" id="bpmMinus" aria-label="הורד קצב"><svg><use href="#i-minus"/></svg></button>
+      <button class="cb plain" id="tapBtn" aria-label="הקש קצב"><svg><use href="#i-tap"/></svg></button>
+      <button class="play" id="metroBtn" aria-label="הפעל"><svg><use href="#i-play"/></svg></button>
+      <button class="cb plain txt" id="tapBtn2">הקש</button>
+      <button class="cb" id="bpmPlus" aria-label="העלה קצב"><svg><use href="#i-plus"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ===== אקורדים ===== -->
+  <section class="screen" id="s-chords">
+    <header class="bar">
+      <button class="cb" data-go="home" aria-label="חזרה"><svg><use href="#i-back"/></svg></button>
+      <h1>אקורדים</h1>
+      <button class="cb" id="searchBtn" aria-label="חיפוש"><svg><use href="#i-search"/></svg></button>
+    </header>
+    <input type="search" id="chordSearch" class="search" placeholder="חיפוש, למשל Am7 או F#m" autocomplete="off" dir="ltr" hidden>
+    <div class="chips" id="types"></div>
+    <div class="hero" id="hero">
+      <div class="hero-tx">
+        <div class="nm lat" id="chordTitle">C</div>
+        <div class="sub" id="chordNotes"></div>
+        <div class="vrow">
+          <button class="pill" id="chordPlay"><svg><use href="#i-play"/></svg>השמע</button>
+          <button class="cb sm" id="vPrev" aria-label="צורה קודמת"><svg><use href="#i-back"/></svg></button>
+          <span class="vlbl" id="vLabel"></span>
+          <button class="cb sm" id="vNext" aria-label="צורה הבאה"><svg><use href="#i-prev"/></svg></button>
+        </div>
+      </div>
+      <div class="hero-dg" id="heroDiag"></div>
+    </div>
+    <div class="cgrid" id="roots"></div>
+  </section>
+
+  <!-- ===== אימון ===== -->
+  <section class="screen" id="s-train">
+    <header class="bar">
+      <button class="cb" data-go="home" aria-label="חזרה"><svg><use href="#i-back"/></svg></button>
+      <h1>אימון</h1>
+      <button class="cb" data-tut="train" aria-label="הדרכה"><svg><use href="#i-help"/></svg></button>
+    </header>
+    <div class="chips" id="trainSeg">
+      <button class="chip on" data-t="detect">נגן את האקורד</button>
+      <button class="chip" data-t="switch">מעברים</button>
+      <button class="chip" data-t="ear">אוזן</button>
+    </div>
+
+    <div class="tpanel on" id="t-detect">
+      <div class="stats"><span>ניקוד<b class="lat" id="dScore">0</b></span><span>רצף<b class="lat" id="dStreak">0</b></span><span>שלב<b class="lat" id="dLevel">1</b></span></div>
+      <div class="hero big" id="dTarget"><div class="hero-tx"><div class="nm lat t-name">G</div><div class="sub" id="dHint">נגן את האקורד והחזק אותו</div></div><div class="hero-dg t-diag"></div></div>
+      <div class="prog"><div class="track"><i id="dMeter"></i></div></div>
+      <div class="ctl">
+        <span class="cb plain"></span>
+        <button class="cb" id="dHear" aria-label="השמע"><svg><use href="#i-wave"/></svg></button>
+        <button class="play" id="dStart" aria-label="התחל"><svg><use href="#i-mic"/></svg></button>
+        <button class="cb" id="dSkip" aria-label="דלג"><svg><use href="#i-skip"/></svg></button>
+        <span class="cb plain"></span>
+      </div>
+    </div>
+
+    <div class="tpanel" id="t-switch">
+      <div class="pair">
+        <label class="sel">אקורד א׳<select id="swA"></select></label>
+        <label class="sel">אקורד ב׳<select id="swB"></select></label>
+      </div>
+      <div class="swface" id="swFace">
+        <div class="sw-now lat" id="swNow">G</div>
+        <div class="sw-next">הבא: <b class="lat" id="swNext">C</b></div>
+      </div>
+      <div class="stats"><span>מעברים<b class="lat" id="swCount">0</b></span><span>זמן<b class="lat" id="swTime">60</b></span><span>שיא<b class="lat" id="swBest">0</b></span></div>
+      <div class="prog"><div class="track"><i id="swMeter"></i></div></div>
+      <div class="ctl">
+        <span class="cb plain"></span><span class="cb plain"></span>
+        <button class="play" id="swStart" aria-label="התחל דקה"><svg><use href="#i-play"/></svg></button>
+        <span class="cb plain"></span><span class="cb plain"></span>
+      </div>
+      <p class="note-s">המיקרופון סופר כל מעבר נקי. אפשר גם להקיש על האקורד בכל מעבר.</p>
+    </div>
+
+    <div class="tpanel" id="t-ear">
+      <div class="chips sub" id="earSeg">
+        <button class="chip on" data-e="note">זיהוי תו</button>
+        <button class="chip" data-e="quality">מז׳ור או מינור</button>
+        <button class="chip" data-e="interval">מרווח</button>
+      </div>
+      <div class="stats"><span>נכון<b class="lat" id="eOk">0</b></span><span>טעויות<b class="lat" id="eBad">0</b></span><span>הצלחה<b class="lat" id="ePct">–</b></span></div>
+      <p class="ehint" id="eHint">לחץ על הכפתור הירוק כדי לשמוע</p>
+      <div class="answers" id="eAnswers"></div>
+      <div class="ctl">
+        <span class="cb plain"></span><span class="cb plain"></span>
+        <button class="play" id="ePlay" aria-label="השמע"><svg><use href="#i-play"/></svg></button>
+        <span class="cb plain"></span><span class="cb plain"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== הדרכות ===== -->
+  <section class="screen" id="s-learn">
+    <header class="bar">
+      <button class="cb" data-go="home" aria-label="חזרה"><svg><use href="#i-back"/></svg></button>
+      <h1>הדרכות</h1>
+      <span class="cb plain"></span>
+    </header>
+    <div class="chips" id="learnChips">
+      <button class="chip on" data-l="tut">מדריכים מונפשים</button>
+      <button class="chip" data-l="vid">סרטונים</button>
+    </div>
+    <div class="list" id="tutList"></div>
+    <div class="list" id="videoList" hidden></div>
+  </section>
+
+  <!-- ===== הגדרות ===== -->
+  <section class="screen" id="s-settings">
+    <header class="bar">
+      <button class="cb" data-go="home" aria-label="חזרה"><svg><use href="#i-back"/></svg></button>
+      <h1>הגדרות</h1>
+      <span class="cb plain"></span>
+    </header>
+    <div class="group">
+      <label class="row-s range">תדר ייחוס לתו A4<b><output id="a4Out">440</output> הרץ</b>
+        <input type="range" id="a4" min="415" max="466" value="440">
+      </label>
+      <label class="row-s range">סבילות "מכוון"<b>±<output id="tolOut">3</output> סנט</b>
+        <input type="range" id="tol" min="1" max="10" value="3">
+      </label>
+    </div>
+    <div class="group">
+      <label class="row-s">כתיב תווים
+        <select id="notation"><option value="letters">C D E</option><option value="solfege">דו רה מי</option></select>
+      </label>
+      <label class="row-s">במול במקום דיאז<input type="checkbox" class="sw" id="flats"></label>
+    </div>
+    <div class="group">
+      <label class="row-s">צליל כשהמיתר מכוון<input type="checkbox" class="sw" id="tunedSound" checked></label>
+      <label class="row-s">רטט כשהמיתר מכוון<input type="checkbox" class="sw" id="vibrate" checked></label>
+      <label class="row-s">מעבר אוטומטי למיתר הבא<input type="checkbox" class="sw" id="autoNext" checked></label>
+    </div>
+    <p class="note-s">האפליקציה עובדת כולה בלי אינטרנט. כשיש גרסה חדשה מתקינים את קובץ ה-APK החדש מעל הקיים, וההגדרות נשמרות.</p>
+    <p class="note-s lat" style="text-align:center">v<span id="ver"></span></p>
+  </section>
+
+  <!-- פס צף -->
+  <button class="mini" id="mini" hidden><span id="miniTxt"></span><span class="mdot lat" id="miniDot">A</span></button>
+</div>
+
+<!-- חלון בחירה -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card">
+    <div class="grab"></div>
+    <div class="sheet-head"><h3 id="sheetTitle"></h3><button class="cb sm" id="sheetClose" aria-label="סגור"><svg><use href="#i-close"/></svg></button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- נגן וידאו -->
+<div class="vplayer" id="vplayer" hidden>
+  <div class="vp-card">
+    <div class="sheet-head"><h3 id="vpTitle"></h3><button class="cb sm" id="vpClose" aria-label="סגור"><svg><use href="#i-close"/></svg></button></div>
+    <video id="vpVideo" controls playsinline></video>
+  </div>
+</div>
+
+<!-- נגן הדרכה -->
+<div class="tut" id="tut" hidden>
+  <div class="tut-card">
+    <div class="sheet-head"><h3 id="tutTitle"></h3><button class="cb sm" id="tutClose" aria-label="סגור"><svg><use href="#i-close"/></svg></button></div>
+    <div class="tut-stage" id="tutStage"></div>
+    <p class="tut-cap" id="tutCap"></p>
+    <div class="tut-dots" id="tutDots"></div>
+    <div class="ctl tut-ctl">
+      <span class="cb plain"></span>
+      <button class="cb" id="tutPrev" aria-label="הקודם"><svg><use href="#i-back"/></svg></button>
+      <button class="play" id="tutPlay" aria-label="השהה"><svg><use href="#i-pause"/></svg></button>
+      <button class="cb" id="tutNext" aria-label="הבא"><svg><use href="#i-prev"/></svg></button>
+      <span class="cb plain"></span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/tutorials.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
