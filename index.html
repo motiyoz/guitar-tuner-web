@@ -32,6 +32,7 @@
   <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM19 5v14"/></symbol>
   <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-tuner" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/></symbol>
   <symbol id="i-metro" viewBox="0 0 24 24"><path d="M8 21h8l-3-17h-2z"/><path d="M12 15l5-8"/></symbol>
@@ -60,6 +61,7 @@
       <button class="chip" data-f="learn">הדרכות</button>
     </div>
     <div class="list" id="homeList">
+      <button class="it" data-go="course" data-cat="learn"><span class="th g3"><svg><use href="#i-chord"/></svg></span><span class="tx"><b>קורס אקורדים</b><span id="hCourse">7 שלבים • מהבסיס ועד ברה</span><span class="hbar"><i id="hCourseBar"></i></span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
       <button class="it" data-go="tuner" data-cat="tools"><span class="th g1"><svg><use href="#i-tuner"/></svg></span><span class="tx"><b>מכוון</b><span id="hTuner">גיטרה • סטנדרטי</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
       <button class="it" data-go="metro" data-cat="tools"><span class="th g2"><svg><use href="#i-metro"/></svg></span><span class="tx"><b>מטרונום</b><span id="hMetro">90 פעימות • 4/4</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
       <button class="it" data-go="chords" data-cat="tools"><span class="th g3"><svg><use href="#i-chord"/></svg></span><span class="tx"><b>אקורדים</b><span>144 אקורדים • 12 סוגים</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
@@ -236,11 +238,43 @@
       <button class="chip on" data-l="tut">מדריכים מונפשים</button>
       <button class="chip" data-l="vid">סרטונים</button>
     </div>
+    <p class="lsum" id="learnSum"></p>
     <div class="list" id="tutList"></div>
     <div class="list" id="videoList" hidden></div>
   </section>
 
   <!-- ===== הגדרות ===== -->
+  <section class="screen" id="s-course">
+    <header class="bar">
+      <button class="cb" data-go="home" aria-label="חזרה"><svg><use href="#i-back"/></svg></button>
+      <h1>קורס אקורדים</h1>
+      <button class="cb" data-tut="chords" aria-label="איך קוראים תרשים אקורד"><svg><use href="#i-help"/></svg></button>
+    </header>
+    <div class="ctop" id="cTop"></div>
+    <div class="levels" id="cLevels"></div>
+  </section>
+
+  <section class="screen" id="s-lesson">
+    <header class="bar">
+      <button class="cb" id="lsBack" aria-label="חזרה לקורס"><svg><use href="#i-back"/></svg></button>
+      <h1 id="lsTitle">שיעור</h1>
+      <button class="cb" data-tut="chords" aria-label="איך קוראים תרשים אקורד"><svg><use href="#i-help"/></svg></button>
+    </header>
+    <div class="seq" id="lsSeq" hidden></div>
+    <div class="hero big" id="lsHero"><div class="hero-tx"><div class="nm lat" id="lsName">Em</div><div class="sub" id="lsHint"></div></div><div class="hero-dg" id="lsDiag"></div></div>
+    <div class="lprog"><span>הצלחות <b class="lat" id="lsCount">0/3</b></span><div class="ldots" id="lsDots"></div></div>
+    <div class="prog"><div class="track"><i id="lsMeter"></i></div></div>
+    <div class="ctl">
+      <span class="cb plain"></span>
+      <button class="cb" id="lsHear" aria-label="השמע את האקורד"><svg><use href="#i-wave"/></svg></button>
+      <button class="play" id="lsMic" aria-label="התחל תרגול"><svg><use href="#i-mic"/></svg></button>
+      <button class="cb" id="lsMark" aria-label="סמן שהצלחתי"><svg><use href="#i-check"/></svg></button>
+      <span class="cb plain"></span>
+    </div>
+    <button class="pill wide" id="lsNext" hidden>לשיעור הבא</button>
+    <div class="fsteps" id="lsSteps"></div>
+  </section>
+
   <section class="screen" id="s-settings">
     <header class="bar">
       <button class="cb" data-go="home" aria-label="חזרה"><svg><use href="#i-back"/></svg></button>
@@ -266,6 +300,7 @@
       <label class="row-s">רטט כשהמיתר מכוון<input type="checkbox" class="sw" id="vibrate" checked></label>
       <label class="row-s">מעבר אוטומטי למיתר הבא<input type="checkbox" class="sw" id="autoNext" checked></label>
     </div>
+    <div class="group"><button class="row-s" id="courseReset">איפוס ההתקדמות בקורס האקורדים<b>איפוס</b></button></div>
     <p class="note-s">האפליקציה עובדת כולה בלי אינטרנט. כשיש גרסה חדשה מתקינים את קובץ ה-APK החדש מעל הקיים, וההגדרות נשמרות.</p>
     <p class="note-s lat" style="text-align:center">v<span id="ver"></span></p>
   </section>

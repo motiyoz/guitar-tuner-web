@@ -142,9 +142,12 @@ function assignFingers(frets) {
   const firstPlayed = allIdx[0];
   const barre = atMin.length >= 2 && frets[firstPlayed] === min && !frets.some(f => f === 0);
   if (barre) { atMin.forEach(o => fingers[o.i] = 1); next = 2; }
-  played.filter(o => !(barre && o.f === min))
-    .sort((a, b) => a.f - b.f || a.i - b.i)
-    .forEach(o => { fingers[o.i] = Math.min(4, next++); });
+  const rest = played.filter(o => !(barre && o.f === min)).sort((a, b) => a.f - b.f || a.i - b.i);
+  rest.forEach((o, k) => {
+    // בברה: אצבע לפי המרחק מהסרגל, כל עוד נשארות אצבעות לשאר התווים
+    if (barre) next = Math.max(next, Math.min(o.f - min + 1, 4 - (rest.length - 1 - k)));
+    fingers[o.i] = Math.min(4, next++);
+  });
   return fingers;
 }
 

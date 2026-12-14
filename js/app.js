@@ -1,7 +1,7 @@
 // לוגיקת האפליקציה
 'use strict';
 {
-const VERSION = '2.1.0';
+const VERSION = '2.2.0';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const ico = (id, cls = '') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
@@ -31,16 +31,19 @@ const noteLabel = m => pcName(m % 12);
 const octave = m => Math.floor(m / 12) - 1;
 
 // ---------- ניווט ----------
-const SCREENS = ['home', 'tuner', 'metro', 'chords', 'train', 'learn', 'settings'];
+const SCREENS = ['home', 'tuner', 'metro', 'chords', 'train', 'learn', 'settings', 'course', 'lesson'];
 let current = 'home';
 function show(id) {
   if (!SCREENS.includes(id)) id = 'home';
+  if (id === 'lesson' && (typeof les === 'undefined' || !les)) id = 'course';
+  if (id !== 'lesson' && typeof lessonStop === 'function') lessonStop();
   current = id;
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === 's-' + id));
   if (id !== 'tuner') setRef(false);
   if (id !== 'train') stopTrainers();
   if (id === 'tuner' && Audio.micOn()) startLoop();
   if (id === 'home') renderHome();
+  if (id === 'course' && typeof renderCourse === 'function') renderCourse();
   updateMini();
   const sc = $('#s-' + id); if (sc) sc.scrollTop = 0;
   const hs = id === 'settings' ? 'prefs' : id;
@@ -86,6 +89,7 @@ function renderHome() {
   $('#hMetro').textContent = S.bpm + ' פעימות • ' + S.sig;
   $('#hSwitch').textContent = 'שיא: ' + S.swBest + ' מעברים בדקה';
   $('#hDetect').textContent = 'שלב ' + (dLevel + 1) + ' • המיקרופון בודק';
+  if (typeof courseHome === 'function') courseHome();
 }
 $('#homeChips').onclick = e => {
   const b = e.target.closest('.chip'); if (!b) return;
@@ -694,9 +698,19 @@ $('#eAnswers').onclick = e => {
 // =====================================================
 const TH = { start: 'g6', tuner: 'g1', manual: 'g1', tunings: 'g4', metro: 'g2', chords: 'g3', train: 'g7', install: 'g5' };
 const TI = { start: 'help', tuner: 'tuner', manual: 'wave', tunings: 'sliders', metro: 'metro', chords: 'chord', train: 'star', install: 'check' };
-const learnRow = (t, kind) => `<button class="it" data-${kind}="${t.id}"><span class="th ${TH[t.id] || 'g6'}">${ico(TI[t.id] || 'video')}</span><span class="tx"><b>${t.title}</b><span>${kind === 'v' ? 'סרטון · ' : 'מדריך מונפש · '}${t.steps.length} שלבים</span></span><span class="go">${ico('play')}</span></button>`;
-$('#tutList').innerHTML = Tutorials.list.map(t => learnRow(t, 'tut')).join('');
-$('#videoList').innerHTML = Tutorials.list.map(t => learnRow(t, 'v')).join('');
+let seen = store.get('seen', {});
+const learnRow = (t, kind) => { const sk = kind + ':' + t.id, ok = seen[sk];
+  return `<button class="it" data-${kind}="${t.id}"><span class="th ${TH[t.id] || 'g6'}">${ico(TI[t.id] || 'video')}</span><span class="tx"><b>${t.title}</b><span>${ok ? '<em class="seen">✓ נצפה</em> · ' : ''}${kind === 'v' ? 'סרטון · ' : 'מדריך מונפש · '}${t.steps.length} שלבים</span></span><span class="go">${ico('play')}</span></button>`; };
+function renderLearn() {
+  $('#tutList').innerHTML = Tutorials.list.map(t => learnRow(t, 'tut')).join('');
+  $('#videoList').innerHTML = Tutorials.list.map(t => learnRow(t, 'v')).join('');
+  const n = Object.keys(seen).length, all = Tutorials.list.length * 2;
+  $('#learnSum').innerHTML = `נצפו <b class="lat">${n}</b> מתוך <b class="lat">${all}</b><span class="hbar"><i style="width:${n / all * 100}%"></i></span>`;
+}
+function markSeen(k) { if (seen[k]) return; seen[k] = Date.now(); store.set('seen', seen); renderLearn(); }
+window.addEventListener('tutdone', e => markSeen('tut:' + e.detail));
+$('#vpVideo').addEventListener('ended', () => { const t = $('#vpVideo').dataset.id; if (t) markSeen('v:' + t); });
+renderLearn();
 $('#learnChips').onclick = e => {
   const b = e.target.closest('.chip'); if (!b) return;
   $$('#learnChips .chip').forEach(c => c.classList.toggle('on', c === b));
@@ -706,7 +720,7 @@ $('#videoList').onclick = e => {
   const b = e.target.closest('[data-v]'); if (!b) return;
   const t = Tutorials.list.find(x => x.id === b.dataset.v);
   $('#vpTitle').textContent = t.title;
-  const v = $('#vpVideo'); v.src = 'videos/' + t.id + '.mp4'; v.poster = 'videos/' + t.id + '.jpg';
+  const v = $('#vpVideo'); v.dataset.id = t.id; v.src = 'videos/' + t.id + '.mp4'; v.poster = 'videos/' + t.id + '.jpg';
   $('#vplayer').hidden = false; v.play().catch(() => {});
 };
 const closeVideo = () => { const v = $('#vpVideo'); v.pause(); v.removeAttribute('src'); v.load(); $('#vplayer').hidden = true; };
@@ -731,6 +745,159 @@ $('#ver').textContent = VERSION;
 if ('serviceWorker' in navigator && !window.Capacitor && location.protocol !== 'file:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+// =====================================================
+// קורס אקורדים: מהבסיס ועד ברה, עם שמירת התקדמות
+// =====================================================
+const COURSE = [
+  { t: 'צעדים ראשונים', d: 'אקורדים של שתיים ושלוש אצבעות', ch: ['E:min', 'A:min', 'E:maj'], prog: ['E:min', 'A:min'] },
+  { t: 'אקורדים פתוחים', d: 'שלישייה שמופיעה בהמון שירים', ch: ['A:maj', 'D:maj', 'D:min'], prog: ['A:maj', 'D:maj', 'E:maj'] },
+  { t: 'G ו־C', d: 'שני האקורדים הנפוצים ביותר', ch: ['G:maj', 'C:maj'], prog: ['G:maj', 'C:maj', 'D:maj'] },
+  { t: 'ספטים', d: 'צבע חם שמוביל לאקורד הבא', ch: ['E:7', 'A:7', 'D:7', 'G:7', 'C:7', 'B:7'], prog: ['E:maj', 'A:7', 'B:7'] },
+  { t: 'צבעים רכים', d: 'מינור 7, מז׳ור 7 ו-sus', ch: ['A:m7', 'E:m7', 'D:m7', 'C:maj7', 'F:maj7', 'D:sus2', 'A:sus4'], prog: ['C:maj7', 'F:maj7'] },
+  { t: 'הברה הראשון', d: 'F ו-Bm, האתגר הגדול', ch: ['F:maj', 'B:min'], prog: ['A:min', 'F:maj', 'C:maj', 'G:maj'] },
+  { t: 'ברה בכל הצוואר', d: 'מזיזים את אותן צורות למקומות חדשים', ch: ['F#:min', 'B:maj', 'C#:min', 'Bb:maj', 'G:min', 'C:min'], prog: ['B:min', 'G:maj', 'D:maj', 'A:maj'] },
+];
+const TIPS = {
+  'E:min': 'האקורד הקל ביותר: שתי אצבעות בלבד, ופורטים על כל שישה המיתרים.',
+  'A:min': 'דומה ל-E מז׳ור, רק מוזז מיתר אחד למטה. לא פורטים על המיתר העבה.',
+  'E:maj': 'כמו Em, ומוסיפים את האצבע הראשונה על מיתר 3.',
+  'A:maj': 'שלוש אצבעות צפופות על אותו סריג. אם צפוף, נסו להטות מעט את כף היד.',
+  'D:maj': 'פורטים רק על ארבעת המיתרים הדקים. הצורה נראית כמו משולש.',
+  'D:min': 'כמו D, רק האצבע על המיתר הדק יורדת לסריג הראשון.',
+  'G:maj': 'הצורה הרחבה הראשונה. שימו לב שהאצבעות לא נוגעות במיתרים הפתוחים.',
+  'C:maj': 'שלוש אצבעות במדרגות. מקפידים לא לפרוט על המיתר העבה.',
+  'F:maj': 'האצבע המורה לוחצת על כל המיתרים. לחצו בצד העצם של האצבע, קרוב לסריג.',
+  'B:min': 'ברה על סריג 2 מהמיתר החמישי, ושאר האצבעות כמו Am.',
+};
+const lessons = COURSE.flatMap((L, li) => [...L.ch.map(k => ({ id: 'c:' + k, li, kind: 'c', key: k })), { id: 'p:' + li, li, kind: 'p', seq: L.prog }]);
+let cDone = store.get('course', {});
+const isDone = id => !!cDone[id];
+const lvlDone = li => lessons.filter(l => l.li === li).every(l => isDone(l.id));
+const unlocked = li => li === 0 || lvlDone(li - 1);
+const pct = () => Math.round(lessons.filter(l => isDone(l.id)).length / lessons.length * 100);
+const nextLesson = () => lessons.find(l => !isDone(l.id) && unlocked(l.li));
+const lessonName = l => l.kind === 'c' ? keyName(l.key) : 'מעברים: ' + l.seq.map(keyName).join(' → ');
+const voiceOf = k => { const { root, type } = parseKey(k); return chordVoicings(root, type)[0]; };
+
+function ring(p, size = 116) {
+  const r = 46, c = 2 * Math.PI * r;
+  return `<svg class="pring" viewBox="0 0 110 110" width="${size}" height="${size}"><circle cx="55" cy="55" r="${r}" class="bgc"/>${p ? `<circle cx="55" cy="55" r="${r}" class="fgc" stroke-dasharray="${c * p / 100} ${c}" transform="rotate(-90 55 55)"/>` : ''}<text x="55" y="62" class="lat">${p}%</text></svg>`;
+}
+function renderCourse() {
+  const n = lessons.filter(l => isDone(l.id)).length, nx = nextLesson();
+  $('#cTop').innerHTML = `${ring(pct())}<div class="ctop-tx"><b>${n} מתוך ${lessons.length} שיעורים</b><span>${nx ? 'הבא: ' + lessonName(nx) : 'סיימת את כל הקורס!'}</span>${nx ? `<button class="pill" id="cGo">${n ? 'המשך ללמוד' : 'מתחילים'}</button>` : ''}</div>`;
+  $('#cLevels').innerHTML = COURSE.map((L, li) => {
+    const ls = lessons.filter(l => l.li === li), d = ls.filter(l => isDone(l.id)).length, open = unlocked(li);
+    return `<div class="lvl${open ? '' : ' locked'}${d === ls.length ? ' full' : ''}">
+      <div class="lvl-h"><span class="lvl-n lat">${li + 1}</span><div class="tx"><b>${L.t}</b><span>${open ? L.d : 'נפתח אחרי שלב ' + li}</span></div><span class="lvl-c lat">${d}/${ls.length}</span></div>
+      <div class="track"><i style="width:${d / ls.length * 100}%"></i></div>
+      <div class="lchips">${ls.map(l => `<button class="lc${isDone(l.id) ? ' ok' : ''}" data-l="${l.id}" ${open ? '' : 'disabled'}>${isDone(l.id) ? ico('check') : ''}<span class="${l.kind === 'c' ? 'lat' : ''}">${l.kind === 'c' ? keyName(l.key) : 'מעברים'}</span></button>`).join('')}</div>
+    </div>`;
+  }).join('');
+}
+$('#s-course').onclick = e => {
+  if (e.target.closest('#cGo')) { const nx = nextLesson(); if (nx) openLesson(nx.id); return; }
+  const b = e.target.closest('.lc'); if (b && !b.disabled) openLesson(b.dataset.l);
+};
+function courseHome() {
+  const el = $('#hCourse'); if (el) el.textContent = pct() ? 'התקדמות ' + pct() + '% • ' + (nextLesson() ? 'הבא: ' + lessonName(nextLesson()) : 'הקורס הושלם') : '7 שלבים • מהבסיס ועד ברה';
+  const bar = $('#hCourseBar'); if (bar) bar.style.width = pct() + '%';
+}
+
+// ---------- שיעור ----------
+const FN = ['', 'מורה', 'אמה', 'קמיצה', 'זרת'];
+function fingerSteps(v) {
+  const out = [], f = v.frets, fg = v.fingers || [];
+  const bar = fg.map((x, k) => x === 1 ? k : -1).filter(k => k >= 0);
+  const used = new Set();
+  if (bar.length > 1) { out.push(`<b>אצבע 1 (מורה)</b> לוחצת על כל המיתרים בסריג ${f[bar[0]]}`); used.add(1); }
+  [1, 2, 3, 4].forEach(n => {
+    if (used.has(n)) return;
+    f.forEach((x, k) => { if (fg[k] === n && x > 0) out.push(`<b>אצבע ${n} (${FN[n]})</b> על מיתר ${6 - k}, סריג ${x}`); });
+  });
+  const mute = f.map((x, k) => x === null ? 6 - k : 0).filter(Boolean);
+  if (mute.length) out.push(`<b>לא פורטים</b> על ${mute.length > 1 ? 'מיתרים ' + mute.sort().join(' ו-') : 'מיתר ' + mute[0]}`);
+  return out;
+}
+let les = null, lOn = false, lHold = 0, lHits = 0, lPos = 0, lLast = 0;
+const NEED = 3, CYCLES = 2;
+function openLesson(id) {
+  les = lessons.find(l => l.id === id); if (!les) return;
+  lHits = 0; lPos = 0; lHold = 0;
+  show('lesson'); renderLesson();
+}
+function curKey() { return les.kind === 'c' ? les.key : les.seq[lPos % les.seq.length]; }
+function renderLesson() {
+  const k = curKey(), v = voiceOf(k), c = les.kind === 'c';
+  $('#lsTitle').textContent = 'שלב ' + (les.li + 1) + ' · ' + COURSE[les.li].t;
+  $('#lsName').textContent = keyName(k);
+  $('#lsDiag').innerHTML = v ? diagram(v, 130) : '';
+  $('#lsHero').classList.toggle('ok', isDone(les.id));
+  $('#lsSeq').hidden = c;
+  if (!c) $('#lsSeq').innerHTML = les.seq.map((s, i) => `<span class="chip${i === lPos % les.seq.length ? ' on' : ''} lat">${keyName(s)}</span>`).join('<i>→</i>');
+  $('#lsSteps').innerHTML = c
+    ? (TIPS[k] ? `<p class="tip">${TIPS[k]}</p>` : '') + fingerSteps(v).map(s => `<div class="fs">${s}</div>`).join('')
+    : `<p class="tip">מנגנים את האקורדים לפי הסדר, ${CYCLES} סיבובים. כל אקורד נספר כשהוא נשמע נקי, ואז עוברים לבא.</p>`;
+  const total = c ? NEED : les.seq.length * CYCLES, got = c ? lHits : lPos;
+  $('#lsCount').textContent = got + '/' + total;
+  $('#lsDots').innerHTML = Array.from({ length: total }, (_, i) => `<i class="${i < got ? 'on' : ''}"></i>`).join('');
+  $('#lsHint').textContent = isDone(les.id) ? 'השיעור הושלם. אפשר לתרגל שוב או לעבור לשיעור הבא.'
+    : lOn ? (c ? 'נגנו את האקורד והחזיקו' : 'נגנו ' + keyName(k)) : 'לחצו על המיקרופון ונגנו את האקורד';
+  $('#lsNext').hidden = !isDone(les.id) || !nextLesson();
+  $('#lsMeter').style.width = '0';
+}
+function finishLesson() {
+  lessonStop();
+  const first = !isDone(les.id);
+  cDone[les.id] = Date.now(); store.set('course', cDone);
+  if (S.tunedSound) { Audio.beep(1318, .12, .1); setTimeout(() => Audio.beep(1760, .18, .1), 140); }
+  const L = les.li, full = lvlDone(L);
+  toast(full && first ? 'כל הכבוד! סיימת את שלב ' + (L + 1) + (COURSE[L + 1] ? ' ונפתח השלב הבא' : '') : 'השיעור הושלם · ' + pct() + '% מהקורס');
+  renderLesson(); courseHome();
+}
+function lLoop(ts) {
+  if (!lOn) return;
+  requestAnimationFrame(lLoop);
+  if (ts - lLast < 60) return; lLast = ts;
+  const r = Audio.chroma(); if (!r) return;
+  const { root, type } = parseKey(curKey());
+  const m = r.rms > 0.008 ? chordMatch(r.c, root, type) : 0;
+  lHold = m > 0.55 ? lHold + 1 : Math.max(Math.min(lHold, 0), lHold - 1);
+  const need = les.kind === 'c' ? 8 : 6;
+  $('#lsMeter').style.width = Math.max(0, Math.min(100, lHold / need * 100)) + '%';
+  if (lHold < need) return;
+  lHold = -10;
+  if (les.kind === 'c') {
+    lHits++; Audio.beep(1568, .1, .08);
+    $('#lsHero').classList.add('ok'); setTimeout(() => $('#lsHero').classList.toggle('ok', isDone(les.id)), 500);
+    if (lHits >= NEED) finishLesson(); else renderLesson();
+  } else {
+    lPos++; Audio.beep(1568, .1, .08);
+    if (lPos >= les.seq.length * CYCLES) finishLesson(); else renderLesson();
+  }
+}
+function lessonStop() { lOn = false; setIco($('#lsMic'), 'mic'); $('#lsMic').classList.remove('live'); }
+$('#lsMic').onclick = async () => {
+  if (lOn) { lessonStop(); renderLesson(); return; }
+  try { await Audio.startMic(); } catch (e) { toast('אין גישה למיקרופון. אפשר לסמן ידנית ✓', 3200); return; }
+  if (isDone(les.id)) { lHits = 0; lPos = 0; }
+  lOn = true; setIco($('#lsMic'), 'pause'); $('#lsMic').classList.add('live'); renderLesson(); requestAnimationFrame(lLoop);
+};
+$('#lsHear').onclick = () => { const v = voiceOf(curKey()); if (v) strum(v.frets); };
+$('#lsMark').onclick = () => { if (isDone(les.id)) { toast('השיעור כבר מסומן כהושלם'); return; } finishLesson(); };
+$('#lsNext').onclick = () => { const nx = nextLesson(); if (nx) openLesson(nx.id); };
+$('#lsBack').onclick = () => { lessonStop(); renderCourse(); show('course'); };
+
+// איפוס התקדמות
+let resetArm = 0;
+$('#courseReset').onclick = () => {
+  if (Date.now() - resetArm > 4000) { resetArm = Date.now(); toast('לחצו שוב כדי לאפס את כל ההתקדמות'); return; }
+  cDone = {}; store.set('course', cDone); resetArm = 0; renderCourse(); courseHome(); toast('ההתקדמות אופסה');
+};
+
+renderCourse(); courseHome();
+if (current === 'course') renderCourse();
 
 // ---------- הפעלה ----------
 renderTuner(); renderMetro(); renderChords(); fillSw(); eRender(); dPick(); idle(); micUI();

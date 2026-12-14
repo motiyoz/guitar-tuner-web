@@ -269,7 +269,7 @@ const Tutorials = (() => {
   function next() {
     if (step < cur.steps.length - 1) { step++; render(); }
     else if (rec) { window.__tutDone = true; }
-    else close();
+    else { window.dispatchEvent(new CustomEvent('tutdone', { detail: cur.id })); close(); }
   }
   function open(id) {
     cur = list.find(t => t.id === id) || list[0]; step = 0; playing = true;
