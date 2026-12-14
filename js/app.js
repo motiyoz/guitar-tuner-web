@@ -1,7 +1,7 @@
 // לוגיקת האפליקציה
 'use strict';
 {
-const VERSION = '2.7.0';
+const VERSION = '2.8.0';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const ico = (id, cls = '') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
@@ -15,7 +15,7 @@ const store = {
 const S = Object.assign({
   a4: 440, tol: 3, notation: 'letters', flats: false, tunedSound: true, vibrate: true, autoNext: true,
   inst: 'guitar', tuning: 0, mode: 'auto', custom: [], bpm: 90, sig: '4/4', subdiv: 1, accent: true, swBest: 0,
-  voiceTune: false,
+  voiceTune: false, lefty: false, zoom: 1,
 }, store.get('settings', {}));
 const save = () => store.set('settings', S);
 
@@ -32,7 +32,7 @@ const noteLabel = m => pcName(m % 12);
 const octave = m => Math.floor(m / 12) - 1;
 
 // ---------- ניווט ----------
-const hooks = { show: [], home: [], start: [], practice: [], guard: [] };
+const hooks = { show: [], home: [], start: [], practice: [], guard: [], tune: [] };
 const SCREENS = ['home', 'tuner', 'metro', 'chords', 'train', 'learn', 'settings', 'course', 'lesson'];
 let current = 'home';
 function show(id) {
@@ -362,6 +362,7 @@ function update(f) {
     $('#lyPrev').textContent = idx > 0 ? strLabel(idx - 1) + (doneSet.has(idx - 1) ? ' · מכוון ✓' : '') : ' ';
     $('#lyNext').textContent = idx < targets.length - 1 ? 'הבא: ' + strLabel(idx + 1) : ' ';
   }
+  hooks.tune.forEach(fn => fn({ idx, cents: smoothCents, ok }));
   const h = $('#hint');
   if (ok) {
     h.className = 'c ok'; h.textContent = '✓ מכוון';
@@ -372,7 +373,7 @@ function update(f) {
       if (S.tunedSound) Audio.beep(1568, .18, .12);
       if (S.vibrate && navigator.vibrate) navigator.vibrate(60);
       if (idx >= 0) {
-        doneSet.add(idx);
+        doneSet.add(idx); hooks.tune.forEach(fn => fn({ idx, fired: true, all: doneSet.size === targets.length }));
         if (S.mode === 'manual' && S.autoNext && idx < targets.length - 1) {
           setTimeout(() => { manualIdx = idx + 1; renderTuner(); if (refOn) setRef(true); }, 700);
         }
@@ -506,6 +507,7 @@ function diagram(v, w = 130) {
   const min = played.length ? Math.min(...played) : 0;
   const start = max <= 4 ? 1 : min;
   const rows = 5, sx = 22, sy = 30, gw = 100, gh = 120, dx = gw / (n - 1), dy = gh / rows;
+  const xs = k => sx + (S.lefty ? n - 1 - k : k) * dx; // יד שמאל: תמונת מראה
   let s = `<svg class="dg" viewBox="0 0 ${sx * 2 + gw} ${sy + gh + 8}" width="${w}" role="img" aria-label="תרשים אקורד">`;
   for (let r = 1; r <= rows; r++) s += `<line class="ln" x1="${sx}" y1="${sy + r * dy}" x2="${sx + gw}" y2="${sy + r * dy}"/>`;
   for (let k = 0; k < n; k++) s += `<line class="ln" x1="${sx + k * dx}" y1="${sy}" x2="${sx + k * dx}" y2="${sy + gh}"/>`;
@@ -514,10 +516,10 @@ function diagram(v, w = 130) {
   const bi = fing.map((f, k) => f === 1 ? k : -1).filter(k => k >= 0);
   if (bi.length > 1) {
     const y = sy + (frets[bi[0]] - start + .5) * dy;
-    s += `<line class="br" x1="${sx + bi[0] * dx}" y1="${y}" x2="${sx + bi[bi.length - 1] * dx}" y2="${y}" stroke-width="15"/>`;
+    s += `<line class="br" x1="${xs(bi[0])}" y1="${y}" x2="${xs(bi[bi.length - 1])}" y2="${y}" stroke-width="15"/>`;
   }
   frets.forEach((f, k) => {
-    const x = sx + k * dx;
+    const x = xs(k);
     if (f === null) s += `<path class="mx" d="M${x - 4.5} ${sy - 18}l9 9m0 -9l-9 9"/>`;
     else if (f === 0) s += `<circle class="oc" cx="${x}" cy="${sy - 13}" r="5"/>`;
     else {
@@ -770,6 +772,9 @@ function bindSetting(id, key, kind) {
     save(); renderTuner(); renderChords(); fillSw(); eRender();
   };
 }
+bindSetting('lefty', 'lefty', 'check'); bindSetting('zoom', 'zoom', 'num');
+const applyZoom = () => document.documentElement.style.setProperty('--z', S.zoom || 1);
+applyZoom(); $('#zoom').addEventListener('change', applyZoom);
 bindSetting('a4', 'a4', 'num'); bindSetting('tol', 'tol', 'num'); bindSetting('notation', 'notation');
 bindSetting('flats', 'flats', 'check'); bindSetting('tunedSound', 'tunedSound', 'check');
 bindSetting('vibrate', 'vibrate', 'check'); bindSetting('voiceTune', 'voiceTune', 'check'); bindSetting('autoNext', 'autoNext', 'check');
@@ -980,6 +985,7 @@ window.App = {
   emit, diagram, strum, chordMatch, parseKey, keyName, typeOf, sayKey, trainTab, metroToggle, metroOn: () => mOn, micOn: () => Audio.micOn(),
   get current() { return current; },
   course: { lessons, isDone, nextLesson, lessonName, openLesson, pct, voiceOf, unlocked },
+  tuner: { reset() { doneSet.clear(); manualIdx = 0; renderTuner(); }, targets: () => targets, strLabel, key: () => S.inst + ':' + S.tuning, name: () => inst().name + ' · ' + tuning().name, micStart, done: () => doneSet },
   start,
 };
 
