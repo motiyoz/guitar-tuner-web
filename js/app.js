@@ -1,7 +1,7 @@
 // לוגיקת האפליקציה
 'use strict';
 {
-const VERSION = '2.3.0';
+const VERSION = '2.4.0';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const ico = (id, cls = '') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
@@ -15,6 +15,7 @@ const store = {
 const S = Object.assign({
   a4: 440, tol: 3, notation: 'letters', flats: false, tunedSound: true, vibrate: true, autoNext: true,
   inst: 'guitar', tuning: 0, mode: 'auto', custom: [], bpm: 90, sig: '4/4', subdiv: 1, accent: true, swBest: 0,
+  voiceTune: false,
 }, store.get('settings', {}));
 const save = () => store.set('settings', S);
 
@@ -31,6 +32,7 @@ const noteLabel = m => pcName(m % 12);
 const octave = m => Math.floor(m / 12) - 1;
 
 // ---------- ניווט ----------
+const hooks = { show: [], home: [], start: [], practice: [] };
 const SCREENS = ['home', 'tuner', 'metro', 'chords', 'train', 'learn', 'settings', 'course', 'lesson'];
 let current = 'home';
 function show(id) {
@@ -45,6 +47,7 @@ function show(id) {
   if (id === 'home') renderHome();
   if (id === 'course' && typeof renderCourse === 'function') renderCourse();
   updateMini();
+  hooks.show.forEach(f => f(id));
   const sc = $('#s-' + id); if (sc) sc.scrollTop = 0;
   const hs = id === 'settings' ? 'prefs' : id;
   if (location.hash.slice(1) !== hs) history.replaceState(null, '', '#' + hs);
@@ -90,6 +93,7 @@ function renderHome() {
   $('#hSwitch').textContent = 'שיא: ' + S.swBest + ' מעברים בדקה';
   $('#hDetect').textContent = 'שלב ' + (dLevel + 1) + ' • המיקרופון בודק';
   if (typeof courseHome === 'function') courseHome();
+  hooks.home.forEach(f => f());
 }
 $('#homeChips').onclick = e => {
   const b = e.target.closest('.chip'); if (!b) return;
@@ -257,6 +261,31 @@ $('#micBtn').onclick = async () => {
   await micStart();
 };
 
+// ---------- הנחיה קולית ----------
+let voiceBusy = 0, vState = '', vSince = 0, vLast = 0, vSaid = '', vEl = null;
+function sayKey(key) {
+  const len = (window.NARR || {})[key]; if (!len) return false;
+  if (vEl) vEl.pause();
+  vEl = document.createElement('audio'); vEl.src = 'audio/' + key + '.mp3';
+  vEl.play().catch(() => {});
+  voiceBusy = performance.now() + len * 1000 + 350; hist = [];
+  return true;
+}
+function voiceTune(state, idx) {
+  if (!S.voiceTune) return;
+  const now = performance.now();
+  if (state !== vState) { vState = state; vSince = now; return; }
+  if (now - vSince < 700 || now < voiceBusy) return;
+  const repeat = state === vSaid && state !== 'ok';
+  if (state === vSaid && (!repeat || now - vLast < 4500)) return;
+  if (sayKey('vt-' + state)) { vSaid = state; vLast = now; }
+}
+function voiceString(idx) {
+  if (!S.voiceTune || idx < 0) return;
+  vSaid = ''; vState = '';
+  sayKey('vt-s' + (targets.length - idx));
+}
+
 let loopOn = false, hist = [], lastGood = 0, tunedSince = 0, tunedFired = false, smoothCents = 0, lastT = 0;
 function startLoop() { if (!loopOn) { loopOn = true; requestAnimationFrame(tick); } }
 function tick(ts) {
@@ -268,6 +297,7 @@ function tick(ts) {
   const r = Audio.detectPitch(minF, 1700);
   if (!r) return;
   const now = performance.now();
+  if (now < voiceBusy) return; // לא מקשיבים לקול של האפליקציה עצמה
   if (r.rms < 0.006 || r.clarity < 0.82 || !r.freq) {
     if (now - lastGood > 1200) idle();
     return;
@@ -309,7 +339,7 @@ function update(f) {
     targets.forEach((t, k) => { const d = Math.abs(exact - t.midi); if (d < best) { best = d; idx = k; } });
     tgt = targets[idx].midi;
   }
-  if (idx !== curIdx && S.mode === 'auto') { curIdx = idx; renderTuner(); }
+  if (idx !== curIdx && S.mode === 'auto') { curIdx = idx; renderTuner(); voiceString(idx); }
   const cents = (exact - tgt) * 100;
   smoothCents = Math.abs(cents - smoothCents) > 30 ? cents : smoothCents * 0.6 + cents * 0.4;
   const c = Math.max(-50, Math.min(50, smoothCents));
@@ -337,6 +367,7 @@ function update(f) {
     if (!tunedSince) tunedSince = performance.now();
     if (!tunedFired && performance.now() - tunedSince > 600) {
       tunedFired = true;
+      if (S.voiceTune) { vState = vSaid = 'ok'; setTimeout(() => sayKey('vt-ok'), 150); }
       if (S.tunedSound) Audio.beep(1568, .18, .12);
       if (S.vibrate && navigator.vibrate) navigator.vibrate(60);
       if (idx >= 0) {
@@ -345,12 +376,13 @@ function update(f) {
           setTimeout(() => { manualIdx = idx + 1; renderTuner(); if (refOn) setRef(true); }, 700);
         }
         renderTuner();
-        if (doneSet.size === targets.length) toast('כל המיתרים מכוונים. נגינה נעימה!');
+        if (doneSet.size === targets.length) { toast('כל המיתרים מכוונים. נגינה נעימה!'); if (S.voiceTune) setTimeout(() => sayKey('vt-all'), 900); }
       }
     }
   } else {
     tunedSince = 0; tunedFired = false;
     const far = Math.abs(smoothCents) >= 50;
+    voiceTune(smoothCents < 0 ? (far ? 'low2' : 'low') : (far ? 'high2' : 'high'), idx);
     h.className = 'c';
     h.textContent = smoothCents < 0 ? (far ? 'הדק הרבה את היתד ⬆' : 'הדק מעט את היתד ⬆') : (far ? 'שחרר הרבה את היתד ⬇' : 'שחרר מעט את היתד ⬇');
   }
@@ -739,7 +771,7 @@ function bindSetting(id, key, kind) {
 }
 bindSetting('a4', 'a4', 'num'); bindSetting('tol', 'tol', 'num'); bindSetting('notation', 'notation');
 bindSetting('flats', 'flats', 'check'); bindSetting('tunedSound', 'tunedSound', 'check');
-bindSetting('vibrate', 'vibrate', 'check'); bindSetting('autoNext', 'autoNext', 'check');
+bindSetting('vibrate', 'vibrate', 'check'); bindSetting('voiceTune', 'voiceTune', 'check'); bindSetting('autoNext', 'autoNext', 'check');
 $('#ver').textContent = VERSION;
 
 if ('serviceWorker' in navigator && !window.Capacitor && location.protocol !== 'file:') {
@@ -939,7 +971,17 @@ $('#courseReset').onclick = () => {
 renderCourse(); courseHome();
 if (current === 'course') renderCourse();
 
+// ---------- ממשק למודולים ----------
+window.App = {
+  $, $$, ico, setIco, store, S, save, toast, pcName, show, sheet, opt, closeSheet, hooks, screens: SCREENS,
+  diagram, strum, chordMatch, parseKey, keyName, typeOf, sayKey, trainTab, metroToggle, metroOn: () => mOn, micOn: () => Audio.micOn(),
+  get current() { return current; },
+  course: { lessons, isDone, nextLesson, lessonName, openLesson, pct, voiceOf, unlocked },
+  start,
+};
+
 // ---------- הפעלה ----------
+function start() {
 renderTuner(); renderMetro(); renderChords(); fillSw(); eRender(); dPick(); idle(); micUI();
 $('#swBest').textContent = S.swBest;
 document.addEventListener('visibilitychange', () => { if (document.hidden) setRef(false); });
@@ -948,4 +990,6 @@ if (store.get('micOk', false) && navigator.permissions) {
   navigator.permissions.query({ name: 'microphone' }).then(p => { if (p.state === 'granted') micStart(); }).catch(() => {});
 }
 if (!store.get('seenIntro', false) && !/rec=/.test(location.search)) { store.set('seenIntro', true); setTimeout(() => Tutorials.open('start'), 400); }
+hooks.start.forEach(f => f());
+}
 }

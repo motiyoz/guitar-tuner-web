@@ -178,5 +178,17 @@ const Audio = (() => {
     o.start(time); o.stop(time + 0.06);
   }
 
-  return { context, startMic, stopMic, micOn, detectPitch, chroma, pluck, tone, stopTone, beep, click };
+  // מכה מושתקת: רעש קצר ומסונן
+  function chuck(when = 0, gain = 0.35) {
+    const c = context(), len = Math.floor(c.sampleRate * 0.06);
+    const b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    const s = c.createBufferSource(); s.buffer = b;
+    const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800; f.Q.value = 0.8;
+    const g = c.createGain(); g.gain.value = gain;
+    s.connect(f); f.connect(g); g.connect(c.destination);
+    s.start(c.currentTime + Math.max(0, when));
+  }
+
+  return { chuck, context, startMic, stopMic, micOn, detectPitch, chroma, pluck, tone, stopTone, beep, click };
 })();

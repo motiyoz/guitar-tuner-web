@@ -62,6 +62,7 @@
     </div>
     <div class="list" id="homeList">
       <button class="it" data-go="course" data-cat="learn"><span class="th g3"><svg><use href="#i-chord"/></svg></span><span class="tx"><b>קורס אקורדים</b><span id="hCourse">7 שלבים • מהבסיס ועד ברה</span><span class="hbar"><i id="hCourseBar"></i></span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-go="strum" data-cat="train"><span class="th g2"><svg><use href="#i-metro"/></svg></span><span class="tx"><b>מקצבי פריטה</b><span id="hStrum">10 דפוסים • מהבסיס ועד שש־עשריות</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
       <button class="it" data-go="tuner" data-cat="tools"><span class="th g1"><svg><use href="#i-tuner"/></svg></span><span class="tx"><b>מכוון</b><span id="hTuner">גיטרה • סטנדרטי</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
       <button class="it" data-go="metro" data-cat="tools"><span class="th g2"><svg><use href="#i-metro"/></svg></span><span class="tx"><b>מטרונום</b><span id="hMetro">90 פעימות • 4/4</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
       <button class="it" data-go="chords" data-cat="tools"><span class="th g3"><svg><use href="#i-chord"/></svg></span><span class="tx"><b>אקורדים</b><span>144 אקורדים • 12 סוגים</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
@@ -296,6 +297,7 @@
       <label class="row-s">במול במקום דיאז<input type="checkbox" class="sw" id="flats"></label>
     </div>
     <div class="group">
+      <label class="row-s">הנחיה קולית בזמן כיוון<input type="checkbox" class="sw" id="voiceTune"></label>
       <label class="row-s">צליל כשהמיתר מכוון<input type="checkbox" class="sw" id="tunedSound" checked></label>
       <label class="row-s">רטט כשהמיתר מכוון<input type="checkbox" class="sw" id="vibrate" checked></label>
       <label class="row-s">מעבר אוטומטי למיתר הבא<input type="checkbox" class="sw" id="autoNext" checked></label>
@@ -356,5 +358,8 @@
 <script src="audio/narration.js"></script>
 <script src="js/tutorials.js"></script>
 <script src="js/app.js"></script>
+<script src="js/strum.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/boot.js"></script>
 </body>
 </html>
