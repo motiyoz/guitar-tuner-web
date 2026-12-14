@@ -51,6 +51,7 @@ async function renderList() {
   $('#rcList').innerHTML = recs.length ? recs.map(r => `<div class="rc-it" data-id="${r.id}">
       <button class="cb sm rc-p" aria-label="נגינה">${ico(playing === r.id ? 'pause' : 'play')}</button>
       <div class="tx"><b>${r.name}</b><span>${when(r.t)} · <bdi class="lat">${fmt(r.dur)}</bdi></span><div class="rc-bar"><i style="width:${playing === r.id ? 100 * prog : 0}%"></i></div></div>
+      <button class="cb sm rc-s" aria-label="שיתוף">${ico('share')}</button>
       <button class="cb sm rc-n" aria-label="שינוי שם">${ico('sliders')}</button>
       <button class="cb sm rc-x" aria-label="מחיקה">${ico('close')}</button></div>`).join('')
     : '<p class="rc-empty">עוד אין הקלטות. כדאי להקליט שיר פעם בשבוע ולשמוע את ההתקדמות.</p>';
@@ -120,6 +121,10 @@ $('#rcList').onclick = async e => {
     if (it.dataset.sure !== '1') { it.dataset.sure = '1'; toast('לחצו שוב כדי למחוק'); setTimeout(() => delete it.dataset.sure, 1500); return; }
     if (playing === r.id) stopPlay();
     await del(r.id); renderList();
+  } else if (e.target.closest('.rc-s')) {
+    const ext = /mp4/.test(r.blob.type) ? 'm4a' : /ogg/.test(r.blob.type) ? 'ogg' : 'webm';
+    const safe = r.name.replace(/[\\/:*?"<>|]/g, '').trim() || 'הקלטה';
+    try { await App.files.shareFile(safe + '.' + ext, r.blob, r.name); } catch (err) { toast('לא הצלחתי לשתף את ההקלטה'); }
   } else if (e.target.closest('.rc-n')) {
     const nm = prompt('שם להקלטה', r.name);
     if (nm && nm.trim()) { r.name = nm.trim().slice(0, 40); await put(r); renderList(); }

@@ -41,6 +41,7 @@
   <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></symbol>
   <symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-tuner" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-6"/></symbol>
@@ -63,35 +64,33 @@
       <button class="cb" data-tut="start" aria-label="היכרות עם האפליקציה"><svg><use href="#i-help"/></svg></button>
     </header>
     <div class="hello"><h2 id="greet">ערב טוב,</h2><p>מה מנגנים היום?</p></div>
-    <div class="chips" id="homeChips">
-      <button class="chip on" data-f="all">הכול</button>
-      <button class="chip" data-f="tools">כלים</button>
-      <button class="chip" data-f="train">אימון</button>
-      <button class="chip" data-f="learn">הדרכות</button>
-    </div>
     <div class="list" id="homeList">
       <button class="it" data-go="course" data-cat="learn"><span class="th g3"><svg><use href="#i-chord"/></svg></span><span class="tx"><b>קורס אקורדים</b><span id="hCourse">7 שלבים • מהבסיס ועד ברה</span><span class="hbar"><i id="hCourseBar"></i></span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
       <button class="it" data-go="review" data-cat="learn"><span class="th g5"><svg><use href="#i-repeat"/></svg></span><span class="tx"><b>חזרה חכמה</b><span id="hReview">אקורדים שלמדתם חוזרים בזמן הנכון</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
       <button class="it" data-go="strum" data-cat="train"><span class="th g2"><svg><use href="#i-metro"/></svg></span><span class="tx"><b>מקצבי פריטה</b><span id="hStrum">10 דפוסים • מהבסיס ועד שש־עשריות</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
-      <button class="it" data-go="pick" data-cat="learn"><span class="th g4"><svg><use href="#i-hand"/></svg></span><span class="tx"><b>פריטה באצבעות</b><span>8 דפוסי ארפג׳יו • p-i-m-a</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
-      <button class="it" data-go="prog" data-cat="tools"><span class="th g1"><svg><use href="#i-list"/></svg></span><span class="tx"><b>בונה מהלכים</b><span>מהלך אקורדים בלולאה עם ליווי ותופים</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
-      <button class="it" data-go="drums" data-cat="tools"><span class="th g7"><svg><use href="#i-drum"/></svg></span><span class="tx"><b>מכונת תופים</b><span>9 סגנונות • עריכה בלחיצה</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
-      <button class="it" data-go="rhythm" data-cat="train"><span class="th g7"><svg><use href="#i-target"/></svg></span><span class="tx"><b>דיוק בקצב</b><span>המיקרופון בודק אם פרטת בזמן</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-adv data-go="pick" data-cat="learn"><span class="th g4"><svg><use href="#i-hand"/></svg></span><span class="tx"><b>פריטה באצבעות</b><span>8 דפוסי ארפג׳יו • p-i-m-a</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-adv data-go="prog" data-cat="tools"><span class="th g1"><svg><use href="#i-list"/></svg></span><span class="tx"><b>בונה מהלכים</b><span>מהלך אקורדים בלולאה עם ליווי ותופים</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-adv data-go="rhythm" data-cat="train"><span class="th g7"><svg><use href="#i-target"/></svg></span><span class="tx"><b>דיוק בקצב</b><span>המיקרופון בודק אם פרטת בזמן</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
       <button class="it" data-go="songs" data-cat="tools"><span class="th g5"><svg><use href="#i-book"/></svg></span><span class="tx"><b>ספר השירים</b><span>שירים עם אקורדים, קאפו וגלילה</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
-      <button class="it" data-go="scales" data-cat="learn"><span class="th g1"><svg><use href="#i-wave"/></svg></span><span class="tx"><b>קורס סולמות</b><span>8 שיעורים • המיקרופון בודק כל תו</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
-      <button class="it" data-go="fret" data-cat="train"><span class="th g4"><svg><use href="#i-target"/></svg></span><span class="tx"><b>איפה התו?</b><span>משחק ללימוד התווים על הצוואר</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
-      <button class="it" data-go="neck" data-cat="tools"><span class="th g6"><svg><use href="#i-neck"/></svg></span><span class="tx"><b>מפת הצוואר</b><span>כל התווים, אקורדים וסולמות על הצוואר</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
-      <button class="it" data-go="stats" data-cat="learn"><span class="th g2"><svg><use href="#i-chart"/></svg></span><span class="tx"><b>התקדמות והישגים</b><span id="hStats">זמן תרגול, שיאים והישגים</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
-      <button class="it" data-go="find" data-cat="tools"><span class="th g3"><svg><use href="#i-search"/></svg></span><span class="tx"><b>מה האקורד?</b><span>מסמנים על הצוואר או מנגנים, ומקבלים שם</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-adv data-go="scales" data-cat="learn"><span class="th g1"><svg><use href="#i-wave"/></svg></span><span class="tx"><b>קורס סולמות</b><span>8 שיעורים • המיקרופון בודק כל תו</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-adv data-go="fret" data-cat="train"><span class="th g4"><svg><use href="#i-target"/></svg></span><span class="tx"><b>איפה התו?</b><span>משחק ללימוד התווים על הצוואר</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-adv data-go="neck" data-cat="tools"><span class="th g6"><svg><use href="#i-neck"/></svg></span><span class="tx"><b>מפת הצוואר</b><span>כל התווים, אקורדים וסולמות על הצוואר</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-go="stats" data-cat="today"><span class="th g2"><svg><use href="#i-chart"/></svg></span><span class="tx"><b>התקדמות והישגים</b><span id="hStats">זמן תרגול, שיאים והישגים</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
       <button class="it" data-go="rec" data-cat="tools"><span class="th g7"><svg><use href="#i-rec"/></svg></span><span class="tx"><b>ההקלטות שלי</b><span>מקליטים ושומעים את ההתקדמות</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
-      <button class="it" data-go="tuner" data-cat="tools"><span class="th g1"><svg><use href="#i-tuner"/></svg></span><span class="tx"><b>מכוון</b><span id="hTuner">גיטרה • סטנדרטי</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
-      <button class="it" data-go="metro" data-cat="tools"><span class="th g2"><svg><use href="#i-metro"/></svg></span><span class="tx"><b>מטרונום</b><span id="hMetro">90 פעימות • 4/4</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
-      <button class="it" data-go="chords" data-cat="tools"><span class="th g3"><svg><use href="#i-chord"/></svg></span><span class="tx"><b>אקורדים</b><span>144 אקורדים • 12 סוגים</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
-      <button class="it" data-go="train" data-t="detect" data-cat="train"><span class="th g4"><svg><use href="#i-star"/></svg></span><span class="tx"><b>נגן את האקורד</b><span id="hDetect">שלב 1 • המיקרופון בודק</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-go="tuner" data-cat="tools today"><span class="th g1"><svg><use href="#i-tuner"/></svg></span><span class="tx"><b>מכוון</b><span id="hTuner">גיטרה • סטנדרטי</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-go="metro" data-cat="tools"><span class="th g2"><svg><use href="#i-metro"/></svg></span><span class="tx"><b>מטרונום ותופים</b><span id="hMetro">90 פעימות • 4/4</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
+      <button class="it" data-go="chords" data-cat="tools"><span class="th g3"><svg><use href="#i-chord"/></svg></span><span class="tx"><b>אקורדים</b><span>144 אקורדים • וגם "מה האקורד?"</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
       <button class="it" data-go="train" data-t="switch" data-cat="train"><span class="th g7"><svg><use href="#i-swap"/></svg></span><span class="tx"><b>מעברים</b><span id="hSwitch">שיא: 0 בדקה</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
       <button class="it" data-go="train" data-t="ear" data-cat="train"><span class="th g5"><svg><use href="#i-ear"/></svg></span><span class="tx"><b>אימון שמיעה</b><span>תו • מז׳ור או מינור • מרווח</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
       <button class="it" data-go="learn" data-cat="learn"><span class="th g6"><svg><use href="#i-video"/></svg></span><span class="tx"><b>הדרכות</b><span>8 מדריכים • 8 סרטונים</span></span><span class="go"><svg><use href="#i-play"/></svg></span></button>
     </div>
+    <p class="adv-note" id="advNote" hidden><span id="advTx"></span><button class="chip" id="advShow">להציג עכשיו</button></p>
+    <nav class="tabs" id="tabs">
+      <button data-tab="today"><svg><use href="#i-star"/></svg>היום</button>
+      <button data-tab="learn"><svg><use href="#i-book"/></svg>ללמוד</button>
+      <button data-tab="train"><svg><use href="#i-target"/></svg>להתאמן</button>
+      <button data-tab="tools"><svg><use href="#i-tuner"/></svg>כלים</button>
+    </nav>
   </section>
 
   <!-- ===== מכוון ===== -->
@@ -319,6 +318,7 @@
     </div>
     <div class="group">
       <label class="row-s">יד שמאל (גיטרה הפוכה)<input type="checkbox" class="sw" id="lefty"></label>
+      <label class="row-s">דפדוף בשירים עם מקשי העוצמה<input type="checkbox" class="sw" id="volPage" checked></label>
       <label class="row-s">גודל טקסט
         <select id="zoom"><option value="1">רגיל</option><option value="1.1">גדול</option><option value="1.2">גדול מאוד</option><option value="1.3">ענק</option></select>
       </label>
@@ -400,6 +400,8 @@
 <script src="js/recorder.js"></script>
 <script src="js/plan.js"></script>
 <script src="js/stats.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/homeui.js"></script>
 <script src="js/boot.js"></script>
 </body>
 </html>

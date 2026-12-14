@@ -130,7 +130,8 @@ $('#sgNew').onclick = () => openEdit(null);
 
 // ---------- תצוגת שיר ----------
 let fs = store.get('songFs', 18);
-function openSong(id) { cur = songs.find(s => s.id === id); if (!cur) return; App.show('song'); renderSong(); }
+function openSong(id) { cur = songs.find(s => s.id === id); if (!cur) return; App.show('song'); renderSong();
+  if (!store.get('pedalTip', false)) { store.set('pedalTip', true); setTimeout(() => toast('טיפ: אפשר לדפדף עם מקשי העוצמה או עם דוושת בלוטות׳', 3500), 800); } }
 function renderSong() {
   const sh = (cur.tr || 0) - (cur.capo || 0);
   setFlat(chordsIn(cur.text));
@@ -245,7 +246,24 @@ $('#kpRoot').onclick = e => { const b = e.target.closest('.chip'); if (b) { kRoo
 $('#kpQ').onclick = e => { const b = e.target.closest('.chip'); if (b) { kQ = b.dataset.q; renderCapo(); } };
 $('#kpIn').oninput = bestFor;
 
+// מעבר עמוד: דוושת בלוטות' (שולחת מקשי עמוד או חצים), מקלדת, או מקשי עוצמת השמע באפליקציה
+function page(dir) {
+  if (App.current !== 'song') return;
+  if (scrolling) stopScroll();
+  view.scrollBy({ top: dir * Math.round(view.clientHeight * .8), behavior: 'smooth' });
+}
+document.addEventListener('keydown', e => {
+  if (App.current !== 'song' || /INPUT|TEXTAREA|SELECT/.test(document.activeElement && document.activeElement.tagName)) return;
+  const k = e.key;
+  if (['PageDown', 'ArrowDown', 'ArrowLeft', ' ', 'Enter'].includes(k)) { e.preventDefault(); page(1); }
+  else if (['PageUp', 'ArrowUp', 'ArrowRight'].includes(k)) { e.preventDefault(); page(-1); }
+});
+window.addEventListener('volumekey', e => page(e.dir === 'up' ? -1 : 1));
+function volKeys(on) {
+  if (window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()) Capacitor.nativePromise('VolumeKeys', 'enable', { on }).catch(() => {});
+}
 App.hooks.show.push(id => {
+  volKeys(id === 'song' && S.volPage !== false);
   if (id !== 'songedit') editing = false;
   if (id !== 'song' && scrolling) stopScroll();
   if (id === 'songs') renderList();

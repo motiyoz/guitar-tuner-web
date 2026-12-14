@@ -1,7 +1,7 @@
 // לוגיקת האפליקציה
 'use strict';
 {
-const VERSION = '2.8.0';
+const VERSION = '2.9.0';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const ico = (id, cls = '') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
@@ -15,7 +15,7 @@ const store = {
 const S = Object.assign({
   a4: 440, tol: 3, notation: 'letters', flats: false, tunedSound: true, vibrate: true, autoNext: true,
   inst: 'guitar', tuning: 0, mode: 'auto', custom: [], bpm: 90, sig: '4/4', subdiv: 1, accent: true, swBest: 0,
-  voiceTune: false, lefty: false, zoom: 1,
+  voiceTune: false, lefty: false, zoom: 1, volPage: true,
 }, store.get('settings', {}));
 const save = () => store.set('settings', S);
 
@@ -92,15 +92,9 @@ function renderHome() {
   $('#hTuner').textContent = inst().name + ' • ' + tuning().name;
   $('#hMetro').textContent = S.bpm + ' פעימות • ' + S.sig;
   $('#hSwitch').textContent = 'שיא: ' + S.swBest + ' מעברים בדקה';
-  $('#hDetect').textContent = 'שלב ' + (dLevel + 1) + ' • המיקרופון בודק';
   if (typeof courseHome === 'function') courseHome();
   hooks.home.forEach(f => f());
 }
-$('#homeChips').onclick = e => {
-  const b = e.target.closest('.chip'); if (!b) return;
-  $$('#homeChips .chip').forEach(c => c.classList.toggle('on', c === b));
-  $$('#homeList .it').forEach(it => it.hidden = b.dataset.f !== 'all' && it.dataset.cat !== b.dataset.f);
-};
 
 // פס צף: מצב המכוון או המטרונום כשלא נמצאים במסך שלהם
 let lastNote = null;
@@ -772,7 +766,7 @@ function bindSetting(id, key, kind) {
     save(); renderTuner(); renderChords(); fillSw(); eRender();
   };
 }
-bindSetting('lefty', 'lefty', 'check'); bindSetting('zoom', 'zoom', 'num');
+bindSetting('lefty', 'lefty', 'check'); bindSetting('volPage', 'volPage', 'check'); bindSetting('zoom', 'zoom', 'num');
 const applyZoom = () => document.documentElement.style.setProperty('--z', S.zoom || 1);
 applyZoom(); $('#zoom').addEventListener('change', applyZoom);
 bindSetting('a4', 'a4', 'num'); bindSetting('tol', 'tol', 'num'); bindSetting('notation', 'notation');
@@ -998,7 +992,8 @@ show(document.getElementById('s-' + hashId()) ? hashId() : 'home');
 if (store.get('micOk', false) && navigator.permissions) {
   navigator.permissions.query({ name: 'microphone' }).then(p => { if (p.state === 'granted') micStart(); }).catch(() => {});
 }
-if (!store.get('seenIntro', false) && !/rec=/.test(location.search)) { store.set('seenIntro', true); setTimeout(() => Tutorials.open('start'), 400); }
+if (!S.level && store.get('seenIntro', false)) { S.level = 'some'; save(); }
+if (S.level && !store.get('seenIntro', false) && !/rec=/.test(location.search)) { store.set('seenIntro', true); setTimeout(() => Tutorials.open('start'), 400); }
 hooks.start.forEach(f => f());
 }
 }
