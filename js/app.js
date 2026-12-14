@@ -1,7 +1,7 @@
 // לוגיקת האפליקציה
 'use strict';
 {
-const VERSION = '2.5.0';
+const VERSION = '2.6.0';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const ico = (id, cls = '') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
@@ -377,7 +377,7 @@ function update(f) {
           setTimeout(() => { manualIdx = idx + 1; renderTuner(); if (refOn) setRef(true); }, 700);
         }
         renderTuner();
-        if (doneSet.size === targets.length) { toast('כל המיתרים מכוונים. נגינה נעימה!'); if (S.voiceTune) setTimeout(() => sayKey('vt-all'), 900); }
+        if (doneSet.size === targets.length) { emit('tunedAll'); toast('כל המיתרים מכוונים. נגינה נעימה!'); if (S.voiceTune) setTimeout(() => sayKey('vt-all'), 900); }
       }
     }
   } else {
@@ -972,10 +972,12 @@ $('#courseReset').onclick = () => {
 renderCourse(); courseHome();
 if (current === 'course') renderCourse();
 
+function emit(k) { const e = store.get('events', {}); e[k] = (e[k] || 0) + 1; store.set('events', e); hooks.practice.forEach(f => f(k)); }
+
 // ---------- ממשק למודולים ----------
 window.App = {
   $, $$, ico, setIco, store, S, save, toast, pcName, show, sheet, opt, closeSheet, hooks, screens: SCREENS,
-  diagram, strum, chordMatch, parseKey, keyName, typeOf, sayKey, trainTab, metroToggle, metroOn: () => mOn, micOn: () => Audio.micOn(),
+  emit, diagram, strum, chordMatch, parseKey, keyName, typeOf, sayKey, trainTab, metroToggle, metroOn: () => mOn, micOn: () => Audio.micOn(),
   get current() { return current; },
   course: { lessons, isDone, nextLesson, lessonName, openLesson, pct, voiceOf, unlocked },
   start,
