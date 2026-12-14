@@ -190,5 +190,26 @@ const Audio = (() => {
     s.start(c.currentTime + Math.max(0, when));
   }
 
-  return { chuck, context, startMic, stopMic, micOn, detectPitch, chroma, pluck, tone, stopTone, beep, click };
+  // זיהוי פריטות (התקפות): קורא ל-cb עם זמן השעון של ההקשר
+  function onsets(cb) {
+    if (!hp) return null;
+    const c = ctx, sr = c.sampleRate, N = 512, HOP = 64;
+    const sp = c.createScriptProcessor(N, 1, 1), mute = c.createGain(); mute.gain.value = 0;
+    let floor = 1e-5, prev = 1e-5, last = -1;
+    sp.onaudioprocess = e => {
+      const x = e.inputBuffer.getChannelData(0), t0 = e.playbackTime - N / sr;
+      for (let h = 0; h < N; h += HOP) {
+        let en = 0; for (let i = h; i < h + HOP; i++) en += x[i] * x[i];
+        en /= HOP;
+        const t = t0 + h / sr;
+        if (en > floor * 10 && en > prev * 3.5 && en > 2e-5 && t - last > 0.09) { last = t; cb(t, en); }
+        else floor = Math.max(1e-6, floor * 0.997 + en * 0.003);
+        prev = prev * 0.6 + en * 0.4;
+      }
+    };
+    hp.connect(sp); sp.connect(mute); mute.connect(c.destination);
+    return () => { try { hp.disconnect(sp); } catch (e) {} sp.disconnect(); sp.onaudioprocess = null; };
+  }
+
+  return { onsets, chuck, context, startMic, stopMic, micOn, detectPitch, chroma, pluck, tone, stopTone, beep, click };
 })();

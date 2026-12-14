@@ -1,7 +1,7 @@
 // לוגיקת האפליקציה
 'use strict';
 {
-const VERSION = '2.4.0';
+const VERSION = '2.5.0';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const ico = (id, cls = '') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
@@ -32,10 +32,11 @@ const noteLabel = m => pcName(m % 12);
 const octave = m => Math.floor(m / 12) - 1;
 
 // ---------- ניווט ----------
-const hooks = { show: [], home: [], start: [], practice: [] };
+const hooks = { show: [], home: [], start: [], practice: [], guard: [] };
 const SCREENS = ['home', 'tuner', 'metro', 'chords', 'train', 'learn', 'settings', 'course', 'lesson'];
 let current = 'home';
 function show(id) {
+  for (const g of hooks.guard) id = g(id) || id;
   if (!SCREENS.includes(id)) id = 'home';
   if (id === 'lesson' && (typeof les === 'undefined' || !les)) id = 'course';
   if (id !== 'lesson' && typeof lessonStop === 'function') lessonStop();
