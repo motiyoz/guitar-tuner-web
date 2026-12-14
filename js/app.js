@@ -1,7 +1,7 @@
 // לוגיקת האפליקציה
 'use strict';
 {
-const VERSION = '2.2.0';
+const VERSION = '2.3.0';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const ico = (id, cls = '') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
@@ -888,6 +888,46 @@ $('#lsHear').onclick = () => { const v = voiceOf(curKey()); if (v) strum(v.frets
 $('#lsMark').onclick = () => { if (isDone(les.id)) { toast('השיעור כבר מסומן כהושלם'); return; } finishLesson(); };
 $('#lsNext').onclick = () => { const nx = nextLesson(); if (nx) openLesson(nx.id); };
 $('#lsBack').onclick = () => { lessonStop(); renderCourse(); show('course'); };
+
+// קוד העברה: GT1-<שיעורים>-<צפיות>-<שיא מעברים>-<בדיקה>
+const B36 = n => n.toString(36).toUpperCase();
+const xSum = t => B36([...t].reduce((a, ch, i) => (a + ch.charCodeAt(0) * (i + 1)) % 36, 0));
+const seenKeys = () => Tutorials.list.flatMap(t => ['tut:' + t.id, 'v:' + t.id]);
+function makeCode() {
+  let c = 0n; lessons.forEach((l, i) => { if (isDone(l.id)) c |= 1n << BigInt(i); });
+  let v = 0; seenKeys().forEach((k, i) => { if (seen[k]) v |= 1 << i; });
+  const body = 'GT1-' + B36(c) + '-' + B36(v) + '-' + B36(S.swBest || 0);
+  return body + '-' + xSum(body);
+}
+function loadCode(txt) {
+  const t = txt.toUpperCase().replace(/[^0-9A-Z-]/g, '');
+  const m = /^(GT1-([0-9A-Z]+)-([0-9A-Z]+)-([0-9A-Z]+))-([0-9A-Z])$/.exec(t);
+  if (!m || xSum(m[1]) !== m[5]) return false;
+  let c = 0n; for (const ch of m[2]) c = c * 36n + BigInt(parseInt(ch, 36));
+  const v = parseInt(m[3], 36), best = parseInt(m[4], 36);
+  let added = 0;
+  lessons.forEach((l, i) => { if ((c >> BigInt(i)) & 1n && !isDone(l.id)) { cDone[l.id] = Date.now(); added++; } });
+  seenKeys().forEach((k, i) => { if ((v >> i) & 1 && !seen[k]) { seen[k] = Date.now(); added++; } });
+  if (best > (S.swBest || 0)) { S.swBest = best; save(); $('#swBest').textContent = best; added++; }
+  store.set('course', cDone); store.set('seen', seen);
+  renderCourse(); courseHome(); renderLearn(); renderHome();
+  return added;
+}
+$('#xMake').onclick = async () => {
+  const code = makeCode(), out = $('#xCode');
+  if (out.textContent === code && $('#xMake').dataset.copy) {
+    try { await navigator.clipboard.writeText(code); toast('הקוד הועתק'); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(out); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast('סמנו את הקוד והעתיקו'); }
+    return;
+  }
+  out.textContent = code; $('#xMake').textContent = 'העתקה'; $('#xMake').dataset.copy = '1';
+};
+$('#xLoad').onclick = () => {
+  const r = loadCode($('#xIn').value);
+  if (r === false) { toast('הקוד לא תקין. בדקו שהועתק במלואו', 3000); return; }
+  $('#xIn').value = '';
+  toast(r ? 'ההתקדמות נטענה · ' + pct() + '% מהקורס' : 'אין כאן משהו חדש, ההתקדמות כבר מעודכנת');
+};
 
 // איפוס התקדמות
 let resetArm = 0;
