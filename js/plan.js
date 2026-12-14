@@ -125,7 +125,8 @@ $('#mini').before(bar);
 
 function go(s) {
   if (s.k === 'warm') { App.show('train'); App.trainTab('switch'); ['#swA', '#swB'].forEach((id, j) => { const el = $(id); if ([...el.options].some(o => o.value === s.pair[j])) { el.value = s.pair[j]; el.dispatchEvent(new Event('change')); } }); }
-  if (s.k === 'lesson' || s.k === 'review') C().openLesson(s.id);
+  if (s.k === 'review' && App.review && App.review.due().length) App.show('review');
+  else if (s.k === 'lesson' || s.k === 'review') C().openLesson(s.id);
   if (s.k === 'strum') App.strum.open();
   if (s.k === 'ear') { App.show('train'); App.trainTab('ear'); }
 }

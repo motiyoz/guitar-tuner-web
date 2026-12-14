@@ -86,13 +86,15 @@ let playing = false, timer = null, nextT = 0, slot = 0, bars = 0, ui = [];
 const voice = k => App.course.voiceOf(k);
 function chordAt(bar) { return st.prog ? PROG[bar % PROG.length] : st.chord; }
 function hit(c, t, bar) {
-  const c0 = Audio.context(), when = t - c0.currentTime;
   const v = voice(chordAt(bar)); if (!v) return;
+  hitV(c, t - Audio.context().currentTime, v);
+}
+function hitV(c, when, v, gain = 1) {
   const played = v.frets.map((f, k) => f === null ? null : { k, m: STD_MIDI[k] + f }).filter(Boolean);
-  if (c === 'D') played.forEach((o, j) => Audio.pluck(midiToFreq(o.m, S.a4), when + j * 0.012, 1.6, 0.17));
-  else if (c === 'U') played.slice(-4).reverse().forEach((o, j) => Audio.pluck(midiToFreq(o.m, S.a4), when + j * 0.01, 1.1, 0.11));
-  else if (c === 'X') Audio.chuck(when, 0.4);
-  else if (c === 'B') Audio.pluck(midiToFreq(played[0].m, S.a4), when, 1.8, 0.24);
+  if (c === 'D') played.forEach((o, j) => Audio.pluck(midiToFreq(o.m, S.a4), when + j * 0.012, 1.6, 0.17 * gain));
+  else if (c === 'U') played.slice(-4).reverse().forEach((o, j) => Audio.pluck(midiToFreq(o.m, S.a4), when + j * 0.01, 1.1, 0.11 * gain));
+  else if (c === 'X') Audio.chuck(when, 0.4 * gain);
+  else if (c === 'B') Audio.pluck(midiToFreq(played[0].m, S.a4), when, 1.8, 0.24 * gain);
 }
 function schedule() {
   const c0 = Audio.context(), p = pat(), dt = 60 / bpmOf(p) / p.sub;
@@ -157,6 +159,6 @@ $('#spChords').onclick = e => {
 $('#spList').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { pick(+b.dataset.p); sec.scrollTo({ top: 0, behavior: 'smooth' }); } };
 
 App.hooks.show.push(id => { if (id !== 'strum' && playing) stop(); if (id === 'strum') render(); });
-App.strum = { PATTERNS, pat, stars, open: i => { if (i != null) { st.p = i; saveSt(); } App.show('strum'); }, total: () => PATTERNS.reduce((a, p) => a + stars(p), 0), playing: () => playing };
+App.strum = { PATTERNS, pat, hitV, stars, open: i => { if (i != null) { st.p = i; saveSt(); } App.show('strum'); }, total: () => PATTERNS.reduce((a, p) => a + stars(p), 0), playing: () => playing };
 render();
 }

@@ -1,7 +1,7 @@
 // לוגיקת האפליקציה
 'use strict';
 {
-const VERSION = '2.6.0';
+const VERSION = '2.7.0';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const ico = (id, cls = '') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;

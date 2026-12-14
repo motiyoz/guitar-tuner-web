@@ -505,3 +505,68 @@ body.in-sess .screen { padding-bottom: calc(86px + env(safe-area-inset-bottom));
 .sp-it .tx > span { color: var(--mute); font-size: 13px; }
 .sp-st { flex: none; display: grid; place-items: center; min-width: 24px; }
 .sp-st svg { width: 22px; height: 22px; fill: none; stroke: var(--lime); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- מכונת תופים ---------- */
+.dr-grid { display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: center; padding: 16px 20px 0; flex: none; }
+.dr-l { color: var(--mute); font-size: 13px; white-space: nowrap; }
+.dr-row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; direction: ltr; }
+.dr-c { aspect-ratio: .8; max-height: 52px; border-radius: 8px; background: var(--card); transition: background .08s, transform .08s; }
+.dr-c.b { background: var(--card2); }
+.dr-c.soft { background: #c8f16955; }
+.dr-c.on { background: var(--lime); }
+.dr-c.now { outline: 2px solid var(--ink); outline-offset: -2px; transform: scale(1.06); }
+.dr-row.nums small { text-align: center; color: var(--mute); font-size: 12px; }
+.dr-hint, .pg-hint, .rv-note { color: var(--mute); font-size: 13px; text-align: center; margin: 12px 24px 0; line-height: 1.5; flex: none; }
+
+/* ---------- פריטה באצבעות ---------- */
+.pk-tab { padding: 16px 20px 0; flex: none; }
+.pk-g { display: grid; grid-template-columns: 18px repeat(var(--n), minmax(0, 1fr)); direction: ltr; row-gap: 2px; background: var(--card); border-radius: 20px; padding: 12px 12px 8px 8px; }
+.pk-s { color: var(--mute); font-size: 11px; display: grid; place-items: center; }
+.pk-c { height: 26px; position: relative; display: grid; place-items: center; background: linear-gradient(#0000 calc(50% - 1px), #ffffff38 calc(50% - 1px), #ffffff38 calc(50% + 1px), #0000 calc(50% + 1px)); }
+.pk-c.b { box-shadow: inset 1px 0 #ffffff18; }
+.pk-c i { position: relative; width: 22px; height: 22px; border-radius: 50%; background: var(--warm1); color: #1a1420; font-style: normal; font-weight: 800; font-size: 13px; display: grid; place-items: center; transition: transform .08s, background .08s; }
+.pk-c.now { background-color: #ffffff12; }
+.pk-c.now i { background: var(--lime); color: var(--on-lime); transform: scale(1.18); }
+.pk-g small { text-align: center; color: var(--mute); font-size: 12px; padding-top: 4px; }
+.pk-g small.b { color: var(--ink); font-weight: 700; }
+.pk-key { color: var(--mute); font-size: 13px; text-align: center; margin: 10px 20px 0; flex: none; }
+.pk-key b { color: var(--warm1); }
+
+/* ---------- בונה מהלכים ---------- */
+.pg-now { display: flex; gap: 10px; padding: 14px 20px 0; flex: none; }
+.pg-cur, .pg-nx { background: var(--card); border-radius: 24px; padding: 12px 14px; display: grid; justify-items: center; align-content: start; gap: 2px; }
+.pg-cur { flex: 1.5; background: linear-gradient(160deg, #2a2234, #17151c); }
+.pg-nx { flex: 1; opacity: .8; }
+.pg-cur small, .pg-nx small { color: var(--mute); font-size: 12px; justify-self: start; }
+.pg-cur b { font-size: 44px; font-weight: 800; line-height: 1.1; }
+.pg-nx b { font-size: 28px; font-weight: 800; }
+.pg-cur svg, .pg-nx svg { display: block; height: auto; }
+.pg-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 14px 20px 0; direction: ltr; flex: none; }
+.pg-b { background: var(--card); border-radius: 14px; padding: 10px 4px 6px; display: grid; justify-items: center; gap: 2px; transition: background .1s, transform .1s; }
+.pg-b b { font-size: 18px; font-weight: 800; }
+.pg-b small { color: var(--mute); font-size: 11px; }
+.pg-b.now { background: var(--lime); color: var(--on-lime); transform: scale(1.04); }
+.pg-b.now small { color: var(--on-lime); }
+.pg-empty { grid-column: 1 / -1; color: var(--mute); text-align: center; direction: rtl; margin: 10px 0; }
+.chip.pg-d { display: grid; justify-items: center; line-height: 1.1; padding-block: 6px; }
+.chip.pg-d small { font-size: 11px; color: var(--mute); }
+.pg-sv { padding: 8px 12px; }
+.pg-sv .tx { text-align: start; }
+
+/* ---------- חזרה חכמה ---------- */
+.rv-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 20px 0; flex: none; }
+.rv-top div, .rv-box { background: var(--card); border-radius: 18px; padding: 10px; display: grid; justify-items: center; gap: 2px; }
+.rv-top b { font-size: 24px; font-weight: 800; }
+.rv-top small, .rv-box small { color: var(--mute); font-size: 12px; text-align: center; }
+.rv-card { margin: 14px 20px 0; border-radius: 28px; padding: 18px; min-height: 220px; background: linear-gradient(160deg, #2a2234, #17151c); display: grid; justify-items: center; align-content: center; gap: 8px; text-align: center; flex: none; }
+.rv-card > small { color: var(--mute); }
+.rv-name { font-size: 64px; font-weight: 800; line-height: 1; }
+.rv-card.empty .rv-name { color: var(--lime); }
+.rv-seq { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; color: var(--mute); }
+.rv-seq p { margin: 0; line-height: 1.6; max-width: 280px; }
+.rv-seq .chip.done { opacity: .5; }
+.rv-dg svg { width: 120px; height: auto; display: block; }
+.rv-hint { color: var(--mute); text-align: center; margin: 10px 20px 0; flex: none; }
+.rv-boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px 20px 90px; flex: none; }
+.rv-box b { font-size: 20px; font-weight: 800; }
+.ctl .cb:disabled { opacity: .35; }

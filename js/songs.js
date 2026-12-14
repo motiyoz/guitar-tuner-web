@@ -252,5 +252,5 @@ App.hooks.show.push(id => {
   if (id === 'capo') renderCapo();
 });
 App.hooks.guard.push(id => (id === 'song' && !cur) || (id === 'songedit' && !editing) ? 'songs' : id);
-App.songs = { parseChord, chordsIn, capoRank, list: () => songs };
+App.songs = { parseChord, chordsIn, capoRank, list: () => songs, add(s) { s.id = 's' + Date.now(); songs.unshift(Object.assign({ tr: 0, capo: 0 }, s)); saveSongs(); return s.id; }, open: openSong };
 }

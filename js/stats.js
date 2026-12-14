@@ -44,6 +44,11 @@ const ACH = [
   ['scaleAll', 'כל הסולמות', 'השלמת את כל קורס הסולמות', 'wave', () => Object.keys(App.scales.done()).length >= App.scales.LESSONS.length],
   ['fret10', 'מכיר את הצוואר', '10 מתוך 10 ב"איפה התו"', 'target', () => Object.values(fretBest()).some(b => b.ok >= 10)],
   ['fretPro', 'מומחה צוואר', '10 מתוך 10 בשלב האחרון', 'target', () => (fretBest()[App.fret.LEVELS.length - 1] || {}).ok >= 10],
+  ['pick1', 'אצבעות קלות', 'כוכב ראשון בפריטה באצבעות', 'hand', () => App.pick.total() >= 1],
+  ['pick8', 'אמן הפריטה', 'כוכב בכל דפוסי הפריטה באצבעות', 'hand', () => App.pick.PATTERNS.every(p => App.pick.stars(p) > 0)],
+  ['prog', 'מלחין', 'ניגנת מהלך בבונה המהלכים', 'list', () => ev('prog') > 0],
+  ['rev10', 'זיכרון טוב', '10 חזרות חכמות', 'repeat', () => ev('review') >= 10],
+  ['rev50', 'זיכרון של פיל', '50 חזרות חכמות', 'repeat', () => ev('review') >= 50],
 ];
 let got = store.get('ach', {});
 let queue = [], showing = false;
