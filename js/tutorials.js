@@ -134,7 +134,7 @@ const Tutorials = (() => {
   const list = [
     { id: 'start', title: 'היכרות עם האפליקציה', sub: 'מסך הבית ומה יש בו', steps: [
       [svg(phoneHome() + ROWS.map((_, k) => `<rect class="in d${k + 1}" x="132" y="${62 + k * 42}" width="136" height="40" rx="10" fill="none" stroke="${C.lime}" stroke-width="2" opacity=".0"/>`).join('')),
-        'בתחתית מסך הבית יש ארבע לשוניות: היום, ללמוד, להתאמן וכלים. בלשונית "היום" מחכה הצעד הבא שלכם.'],
+        'בתחתית מסך הבית יש ארבע לשוניות: היום, ללמוד, להתאמן וכלים. בלשונית ״היום״ מחכה הצעד הבא שלכם.'],
       [svg(phoneHome(0) + tap(200, 82, .3)),
         'לוחצים על שורה כדי להיכנס לכלי. למשל, "מכוון" פותח את מסך הכיוון.'],
       [svg(phoneScreen(`<g transform="translate(200 120) scale(.45) translate(-200 -140)">${dial('n-tune', 'E', '2')}</g>${playBtn(200, 250, 'mic', 18)}`) + tap(256, 40, .4)),
