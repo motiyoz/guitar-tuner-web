@@ -1,7 +1,7 @@
 // לוגיקת האפליקציה
 'use strict';
 {
-const VERSION = '2.9.0';
+const VERSION = '2.9.1';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const ico = (id, cls = '') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
@@ -35,13 +35,26 @@ const octave = m => Math.floor(m / 12) - 1;
 const hooks = { show: [], home: [], start: [], practice: [], guard: [], tune: [] };
 const SCREENS = ['home', 'tuner', 'metro', 'chords', 'train', 'learn', 'settings', 'course', 'lesson'];
 let current = 'home';
-function show(id) {
+// מעבר בין מסכים: המסך החדש גולש פנימה, והקודם זז הצידה
+let navT = null;
+function slide(from, to, how) {
+  const a = $('#s-' + from), b = $('#s-' + to);
+  $$('.screen').forEach(s => s.classList.remove('in-fwd', 'in-back', 'in-fade', 'out-fwd', 'out-back'));
+  clearTimeout(navT);
+  if (!a || !b || a === b || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  b.classList.add('in-' + how);
+  if (how !== 'fade') a.classList.add('out-' + how);
+  navT = setTimeout(() => $$('.screen').forEach(s => s.classList.remove('in-fwd', 'in-back', 'in-fade', 'out-fwd', 'out-back')), 380);
+}
+function show(id, o = {}) {
+  const prev = current;
   for (const g of hooks.guard) id = g(id) || id;
   if (!SCREENS.includes(id)) id = 'home';
   if (id === 'lesson' && (typeof les === 'undefined' || !les)) id = 'course';
   if (id !== 'lesson' && typeof lessonStop === 'function') lessonStop();
   current = id;
   $$('.screen').forEach(s => s.classList.toggle('active', s.id === 's-' + id));
+  if (prev && prev !== id) slide(prev, id, o.how || (o.back || id === 'home' ? 'back' : 'fwd'));
   if (id !== 'tuner') setRef(false);
   if (id !== 'train') stopTrainers();
   if (id === 'tuner' && Audio.micOn()) startLoop();
@@ -55,7 +68,7 @@ function show(id) {
 }
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]');
-  if (g) { show(g.dataset.go); if (g.dataset.t) trainTab(g.dataset.t); return; }
+  if (g) { show(g.dataset.go, { back: !!g.closest('header.bar') }); if (g.dataset.t) trainTab(g.dataset.t); return; }
   const t = e.target.closest('[data-tut]');
   if (t) Tutorials.open(t.dataset.tut);
 });

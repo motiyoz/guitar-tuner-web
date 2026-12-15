@@ -10,7 +10,7 @@ function seg(ids, labels, screens) {
     el.className = 'seg2';
     el.innerHTML = labels.map((l, i) => `<button class="${i === j ? 'on' : ''}" data-to="${ids[i]}">${l}</button>`).join('');
     $('#s-' + id + ' > header.bar').after(el);
-    el.onclick = e => { const b = e.target.closest('[data-to]'); if (b && !b.classList.contains('on')) App.show(b.dataset.to); };
+    el.onclick = e => { const b = e.target.closest('[data-to]'); if (b && !b.classList.contains('on')) App.show(b.dataset.to, { how: 'fade' }); };
   });
 }
 seg(['metro', 'drums'], ['קליק', 'תופים'], ['metro', 'drums']);
