@@ -1,7 +1,7 @@
 // לוגיקת האפליקציה
 'use strict';
 {
-const VERSION = '2.9.1';
+const VERSION = '2.10.0';
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const ico = (id, cls = '') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
@@ -989,7 +989,7 @@ function emit(k) { const e = store.get('events', {}); e[k] = (e[k] || 0) + 1; st
 // ---------- ממשק למודולים ----------
 window.App = {
   $, $$, ico, setIco, store, S, save, toast, pcName, show, sheet, opt, closeSheet, hooks, screens: SCREENS,
-  emit, diagram, strum, chordMatch, parseKey, keyName, typeOf, sayKey, trainTab, metroToggle, metroOn: () => mOn, micOn: () => Audio.micOn(),
+  emit, diagram, strum, playFrets: strum, chordMatch, parseKey, keyName, typeOf, sayKey, trainTab, metroToggle, metroOn: () => mOn, micOn: () => Audio.micOn(),
   get current() { return current; },
   course: { lessons, isDone, nextLesson, lessonName, openLesson, pct, voiceOf, unlocked },
   tuner: { reset() { doneSet.clear(); manualIdx = 0; renderTuner(); }, targets: () => targets, strLabel, key: () => S.inst + ':' + S.tuning, name: () => inst().name + ' · ' + tuning().name, micStart, done: () => doneSet },

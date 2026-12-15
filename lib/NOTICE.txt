@@ -1,0 +1,7 @@
+רכיבי צד שלישי בתיקייה הזו / Third-party components in this folder
+
+bp.min.js is a bundle of:
+- Basic Pitch (@spotify/basic-pitch) - Copyright Spotify AB - Apache License 2.0 (LICENSE-basic-pitch.txt)
+- TensorFlow.js (@tensorflow/tfjs and sub-packages) - Copyright Google LLC - Apache License 2.0 (same license text as LICENSE-basic-pitch.txt)
+
+bp-model/ - the Basic Pitch model weights - Copyright Spotify AB - Apache License 2.0

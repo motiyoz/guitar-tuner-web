@@ -92,7 +92,7 @@ const view = screen('song', `
     <div class="stepper"><button class="cb sm" id="trMinus" aria-label="סולם נמוך יותר">${ico('minus')}</button><span><small>סולם</small><b class="lat" id="trOut"></b></span><button class="cb sm" id="trPlus" aria-label="סולם גבוה יותר">${ico('plus')}</button></div>
     <div class="stepper"><button class="cb sm" id="cpMinus" aria-label="קאפו נמוך יותר">${ico('minus')}</button><span><small>קאפו</small><b class="lat" id="cpOut"></b></span><button class="cb sm" id="cpPlus" aria-label="קאפו גבוה יותר">${ico('plus')}</button></div>
   </div>
-  <div class="chips sub" id="sgOpts"><button class="chip" id="cpBest">הצעת קאפו</button><button class="chip" id="fsMinus">א־</button><button class="chip" id="fsPlus">א+</button></div>
+  <div class="chips sub" id="sgOpts"><button class="chip on" id="sgAi" hidden>נגינה עם השיר</button><button class="chip" id="cpBest">הצעת קאפו</button><button class="chip" id="fsMinus">א־</button><button class="chip" id="fsPlus">א+</button></div>
   <div class="sg-strip" id="sgStrip"></div>
   <div class="sg-body" id="sgBody"></div>
   <div class="sg-scroll"><button class="cb sm" id="spdMinus" aria-label="גלילה איטית">${ico('minus')}</button><button class="play sm" id="sgPlay" aria-label="גלילה אוטומטית">${ico('play')}</button><button class="cb sm" id="spdPlus" aria-label="גלילה מהירה">${ico('plus')}</button></div>`);
@@ -130,12 +130,14 @@ $('#sgNew').onclick = () => openEdit(null);
 
 // ---------- תצוגת שיר ----------
 let fs = store.get('songFs', 18);
+$('#sgAi').onclick = () => { if (App.ai) App.ai.openSong(cur.id); };
 function openSong(id) { cur = songs.find(s => s.id === id); if (!cur) return; App.show('song'); renderSong();
   if (!store.get('pedalTip', false)) { store.set('pedalTip', true); setTimeout(() => toast('טיפ: אפשר לדפדף עם מקשי העוצמה או עם דוושת בלוטות׳', 3500), 800); } }
 function renderSong() {
   const sh = (cur.tr || 0) - (cur.capo || 0);
   setFlat(chordsIn(cur.text));
   $('#sgTitle').textContent = cur.title;
+  $('#sgAi').hidden = !cur.ai;
   const ch = chordsIn(cur.text);
   $('#trOut').textContent = ch[0] ? chName(ch[0], cur.tr || 0) : (cur.tr > 0 ? '+' : '') + (cur.tr || 0);
   $('#cpOut').textContent = cur.capo || 0;
